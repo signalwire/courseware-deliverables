@@ -13,16 +13,16 @@ This capstone implements an enterprise contact center with:
 ## Architecture
 
 ```
-┌─────────────────────────────────────────────────────┐
-│                  SignalWire Platform                │
-└────────────────────────┬────────────────────────────┘
+┌────────────────────────────────────────────────────┐
+│                  SignalWire Platform               │
+└────────────────────────┬───────────────────────────┘
                          │
                          ▼
-┌─────────────────────────────────────────────────────┐
-│                   Gateway Agent                     │
-│  - Call routing       - Caller verification         │
-│  - Intent detection   - Transfer handling           │
-└──────────┬─────────────────────────┬────────────────┘
+┌────────────────────────────────────────────────────┐
+│                   Gateway Agent                    │
+│  - Call routing       - Caller verification        │
+│  - Intent detection   - Transfer handling          │
+└──────────┬─────────────────────────┬───────────────┘
            │                         │
            ▼                         ▼
 ┌──────────────────┐     ┌───────────────────────────┐
@@ -34,11 +34,11 @@ This capstone implements an enterprise contact center with:
            │                         │
            └────────────┬────────────┘
                         ▼
-┌─────────────────────────────────────────────────────┐
-│                  Shared Services                    │
-│  - Authentication    - Structured Logging           │
-│  - Prometheus Metrics - Security Audit              │
-└─────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────┐
+│                  Shared Services                   │
+│  - Authentication    - Structured Logging          │
+│  - Prometheus Metrics - Security Audit             │
+└────────────────────────────────────────────────────┘
 ```
 
 ## Quick Start

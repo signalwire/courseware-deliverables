@@ -1,0 +1,156 @@
+{
+  "dashboard": {
+    "title": "Voice Agent Dashboard",
+    "uid": "voice-agent-main",
+    "tags": ["voice", "agent", "signalwire"],
+    "timezone": "browser",
+    "refresh": "30s",
+    "panels": [
+      {
+        "title": "Function Calls / Minute",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {
+            "expr": "sum(rate(voice_agent_function_calls_total[1m])) by (function) * 60",
+            "legendFormat": "{{function}}"
+          }
+        ],
+        "yAxes": [
+          {"label": "Calls/min", "min": 0}
+        ]
+      },
+      {
+        "title": "Error Rate",
+        "type": "gauge",
+        "gridPos": {"x": 12, "y": 0, "w": 6, "h": 8},
+        "targets": [
+          {
+            "expr": "sum(rate(voice_agent_errors_total[5m])) / sum(rate(voice_agent_function_calls_total[5m])) * 100"
+          }
+        ],
+        "options": {
+          "thresholds": {
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 2, "color": "yellow"},
+              {"value": 5, "color": "red"}
+            ]
+          },
+          "unit": "percent"
+        }
+      },
+      {
+        "title": "Active Calls",
+        "type": "stat",
+        "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4},
+        "targets": [
+          {
+            "expr": "sum(voice_agent_active_calls)"
+          }
+        ],
+        "options": {
+          "colorMode": "value"
+        }
+      },
+      {
+        "title": "Tickets Today",
+        "type": "stat",
+        "gridPos": {"x": 18, "y": 4, "w": 6, "h": 4},
+        "targets": [
+          {
+            "expr": "sum(increase(voice_agent_tickets_total[24h]))"
+          }
+        ]
+      },
+      {
+        "title": "P95 Latency by Function",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(voice_agent_function_latency_seconds_bucket[5m]))",
+            "legendFormat": "{{function}}"
+          }
+        ],
+        "yAxes": [
+          {"label": "Seconds", "min": 0}
+        ]
+      },
+      {
+        "title": "Tickets by Priority",
+        "type": "piechart",
+        "gridPos": {"x": 12, "y": 8, "w": 6, "h": 8},
+        "targets": [
+          {
+            "expr": "sum(voice_agent_tickets_total) by (priority)",
+            "legendFormat": "{{priority}}"
+          }
+        ]
+      },
+      {
+        "title": "Transfers by Department",
+        "type": "piechart",
+        "gridPos": {"x": 18, "y": 8, "w": 6, "h": 8},
+        "targets": [
+          {
+            "expr": "sum(voice_agent_transfers_total) by (department)",
+            "legendFormat": "{{department}}"
+          }
+        ]
+      },
+      {
+        "title": "Errors by Type",
+        "type": "table",
+        "gridPos": {"x": 0, "y": 16, "w": 12, "h": 6},
+        "targets": [
+          {
+            "expr": "sum(increase(voice_agent_errors_total[1h])) by (function, error_type)",
+            "format": "table",
+            "instant": true
+          }
+        ],
+        "transformations": [
+          {"id": "sortBy", "options": {"fields": {"Value": {"desc": true}}}}
+        ]
+      },
+      {
+        "title": "Function Success Rate",
+        "type": "bargauge",
+        "gridPos": {"x": 12, "y": 16, "w": 12, "h": 6},
+        "targets": [
+          {
+            "expr": "sum(rate(voice_agent_function_calls_total{status=\"success\"}[1h])) by (function) / sum(rate(voice_agent_function_calls_total[1h])) by (function) * 100",
+            "legendFormat": "{{function}}"
+          }
+        ],
+        "options": {
+          "orientation": "horizontal",
+          "thresholds": {
+            "steps": [
+              {"value": 0, "color": "red"},
+              {"value": 95, "color": "yellow"},
+              {"value": 99, "color": "green"}
+            ]
+          },
+          "unit": "percent"
+        }
+      },
+      {
+        "title": "Latency Heatmap",
+        "type": "heatmap",
+        "gridPos": {"x": 0, "y": 22, "w": 24, "h": 8},
+        "targets": [
+          {
+            "expr": "sum(increase(voice_agent_function_latency_seconds_bucket[1m])) by (le)",
+            "format": "heatmap",
+            "legendFormat": "{{le}}"
+          }
+        ],
+        "options": {
+          "color": {"scheme": "Oranges"}
+        }
+      }
+    ]
+  }
+}

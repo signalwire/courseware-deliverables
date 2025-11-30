@@ -1,0 +1,38 @@
+service: voice-agent
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: python3.11
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+
+  environment:
+    SIGNALWIRE_SPACE_NAME: ${env:SIGNALWIRE_SPACE_NAME}
+    SIGNALWIRE_PROJECT_ID: ${env:SIGNALWIRE_PROJECT_ID}
+    SIGNALWIRE_TOKEN: ${env:SIGNALWIRE_TOKEN}
+
+functions:
+  agent:
+    handler: handler.lambda_handler
+    events:
+      - http:
+          path: /agent
+          method: post
+          cors: true
+      - http:
+          path: /agent/swaig
+          method: post
+          cors: true
+    timeout: 30
+    memorySize: 512
+
+plugins:
+  - serverless-python-requirements
+
+custom:
+  pythonRequirements:
+    dockerizePip: true
+    slim: true
+    strip: false

@@ -1,0 +1,145 @@
+groups:
+  - name: voice_agent_alerts
+    rules:
+      # ============================================================
+      # Error Rate Alerts
+      # ============================================================
+
+      - alert: VoiceAgentHighErrorRate
+        expr: |
+          sum(rate(voice_agent_errors_total[5m]))
+          / sum(rate(voice_agent_function_calls_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Voice agent error rate > 5%"
+          description: "Error rate is {{ $value | printf \"%.2f\" }}% over the last 5 minutes"
+          runbook_url: "https://wiki.company.com/runbooks/voice-agent-errors"
+
+      - alert: VoiceAgentErrorSpike
+        expr: |
+          increase(voice_agent_errors_total[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spike in voice agent errors"
+          description: "{{ $value | printf \"%.0f\" }} errors in the last 5 minutes"
+
+      # ============================================================
+      # Latency Alerts
+      # ============================================================
+
+      - alert: VoiceAgentSlowLatency
+        expr: |
+          histogram_quantile(0.95,
+            rate(voice_agent_function_latency_seconds_bucket[5m])
+          ) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Voice agent P95 latency > 2 seconds"
+          description: "P95 latency: {{ $value | printf \"%.2f\" }}s for function {{ $labels.function }}"
+
+      - alert: VoiceAgentCriticalLatency
+        expr: |
+          histogram_quantile(0.99,
+            rate(voice_agent_function_latency_seconds_bucket[5m])
+          ) > 5
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Voice agent P99 latency > 5 seconds"
+          description: "P99 latency: {{ $value | printf \"%.2f\" }}s - calls may be timing out"
+
+      # ============================================================
+      # Business Metric Alerts
+      # ============================================================
+
+      - alert: VoiceAgentHighTransferRate
+        expr: |
+          sum(rate(voice_agent_transfers_total[1h]))
+          / sum(rate(voice_agent_calls_total[1h])) > 0.4
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Transfer rate > 40%"
+          description: "High transfer rate may indicate agent training issues or system problems"
+
+      - alert: VoiceAgentHighTicketRate
+        expr: |
+          sum(rate(voice_agent_tickets_total{priority="high"}[1h])) > 5
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High priority ticket creation spike"
+          description: "{{ $value | printf \"%.1f\" }} high priority tickets per hour"
+
+      # ============================================================
+      # Availability Alerts
+      # ============================================================
+
+      - alert: VoiceAgentNoActivity
+        expr: |
+          sum(rate(voice_agent_function_calls_total[15m])) == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No voice agent activity for 15 minutes"
+          description: "Agent may be down or not receiving calls"
+
+      - alert: VoiceAgentDown
+        expr: |
+          up{job="voice-agent"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Voice agent is down"
+          description: "Voice agent endpoint not responding"
+
+      # ============================================================
+      # External Dependency Alerts
+      # ============================================================
+
+      - alert: ExternalAPIHighLatency
+        expr: |
+          histogram_quantile(0.95,
+            rate(voice_agent_external_api_latency_seconds_bucket[5m])
+          ) > 3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "External API latency high"
+          description: "API {{ $labels.api_name }} P95 latency: {{ $value | printf \"%.2f\" }}s"
+
+      - alert: ExternalAPIErrors
+        expr: |
+          increase(voice_agent_external_api_errors_total[5m]) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "External API errors detected"
+          description: "{{ $value | printf \"%.0f\" }} errors from {{ $labels.api_name }}"
+
+      # ============================================================
+      # Security Alerts
+      # ============================================================
+
+      - alert: HighVerificationFailures
+        expr: |
+          increase(voice_agent_verification_failures_total[15m]) > 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High verification failure rate"
+          description: "{{ $value | printf \"%.0f\" }} failed verifications - possible attack"

@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "sections": {
+    "main": [
+      {
+        "ai": {
+          "prompt": {
+            "text": "# Role\nYou are a friendly assistant. When someone calls, greet them warmly and ask how you can help today."
+          },
+          "languages": [
+            {
+              "name": "English",
+              "code": "en-US",
+              "voice": "rime.spore"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

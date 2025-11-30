@@ -19,23 +19,23 @@ This capstone implements an enterprise contact center with:
                          │
                          ▼
 ┌─────────────────────────────────────────────────────┐
-│                   Gateway Agent                      │
+│                   Gateway Agent                     │
 │  - Call routing       - Caller verification         │
 │  - Intent detection   - Transfer handling           │
-└──────────┬─────────────────────────┬───────────────┘
+└──────────┬─────────────────────────┬────────────────┘
            │                         │
            ▼                         ▼
-┌──────────────────┐     ┌──────────────────────────┐
-│   Orders Agent   │     │     Support Agent        │
-│  - Order status  │     │  - Troubleshooting       │
-│  - Returns       │     │  - Ticket creation       │
-│  - Tracking      │     │  - Escalation            │
-└──────────────────┘     └──────────────────────────┘
+┌──────────────────┐     ┌───────────────────────────┐
+│   Orders Agent   │     │     Support Agent         │
+│  - Order status  │     │  - Troubleshooting        │
+│  - Returns       │     │  - Ticket creation        │
+│  - Tracking      │     │  - Escalation             │
+└──────────────────┘     └───────────────────────────┘
            │                         │
            └────────────┬────────────┘
                         ▼
 ┌─────────────────────────────────────────────────────┐
-│                  Shared Services                     │
+│                  Shared Services                    │
 │  - Authentication    - Structured Logging           │
 │  - Prometheus Metrics - Security Audit              │
 └─────────────────────────────────────────────────────┘

@@ -1,4 +1,4 @@
-signalwire-agents>=1.0.8
+signalwire-agents>=1.0.10
 python-dotenv>=1.0.0
 uvicorn[standard]>=0.20.0
 prometheus_client>=0.17.0

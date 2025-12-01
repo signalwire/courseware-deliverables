@@ -25,7 +25,7 @@ python3 -m venv venv
 source venv/bin/activate
 
 # Install dependencies
-pip install signalwire-agents>=1.0.8 python-dotenv pytest
+pip install signalwire-agents>=1.0.10 python-dotenv pytest
 ```
 
 ### 2. Environment Variables (Optional)

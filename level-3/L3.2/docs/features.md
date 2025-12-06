@@ -1,9 +1,11 @@
 # Feature Guide
 
 ## Dashboard
+
 The main dashboard shows your recent projects and activity. Click any project to open it.
 
 ## Projects
+
 Create new projects with File > New Project. Projects auto-save every 5 minutes.
 
 ### Project Types
@@ -13,14 +15,18 @@ Create new projects with File > New Project. Projects auto-save every 5 minutes.
 - **Collaborative Project**: Multi-user editing
 
 ## Export
+
 Export your work in multiple formats:
+
 - PDF (File > Export > PDF)
 - PNG (File > Export > Image)
 - SVG (File > Export > Vector)
 - JSON (File > Export > Data)
 
 ## Collaboration
+
 Share projects with team members:
+
 1. Click Share in the top right
 2. Enter email addresses
 3. Choose permission level (View/Edit)
@@ -34,6 +40,7 @@ Share projects with team members:
 - **Admin**: Can manage permissions
 
 ## Keyboard Shortcuts
+
 - Ctrl+S: Save
 - Ctrl+Z: Undo
 - Ctrl+Shift+Z: Redo
@@ -44,7 +51,9 @@ Share projects with team members:
 - Ctrl+H: Find and replace
 
 ## Integrations
+
 Connect with your favorite tools:
+
 - Google Drive
 - Dropbox
 - Slack
@@ -53,7 +62,9 @@ Connect with your favorite tools:
 - Trello
 
 ## API Access
+
 Developers can access our API for automation. Generate API keys at account.example.com/api-keys. Rate limits apply based on your plan.
 
 ## Mobile App
+
 Our mobile app is available for iOS and Android. Scan the QR code in Settings > Mobile to connect your devices.

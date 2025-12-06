@@ -114,6 +114,7 @@ This document provides a security review checklist for the secure banking agent 
 ## Testing Verification
 
 ### Verification Flow Tests
+
 ```bash
 # Test verification start
 swaig-test secure_agent.py --exec start_verification \
@@ -133,6 +134,7 @@ swaig-test secure_agent.py --exec verify_pin \
 ```
 
 ### Access Control Tests
+
 ```bash
 # Test balance without verification (should fail)
 swaig-test secure_agent.py --exec get_balance \
@@ -144,6 +146,7 @@ swaig-test secure_agent.py --exec get_balance \
 ```
 
 ### Security Log Verification
+
 ```bash
 # Check security events logged
 cat security.log | grep "VERIFICATION"

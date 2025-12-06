@@ -49,16 +49,19 @@ export SIGNALWIRE_TOKEN=your-token
 The primary testing tool is `swaig-test`, included with the SignalWire Agents SDK.
 
 **Basic Usage:**
+
 ```bash
 swaig-test <path-to-agent.py>
 ```
 
 **With specific agent class:**
+
 ```bash
 swaig-test <path-to-agent.py> --agent-class <ClassName>
 ```
 
 **What swaig-test validates:**
+
 - Agent instantiation (no errors on creation)
 - SWAIG function registration
 - Function parameter definitions
@@ -67,6 +70,7 @@ swaig-test <path-to-agent.py> --agent-class <ClassName>
 ### Expected Output Format
 
 A successful test shows:
+
 ```
 Available SWAIG functions:
   function_name - Description (LOCAL webhook)
@@ -77,6 +81,7 @@ Available SWAIG functions:
 ### Running the Agent Server
 
 To test with live calls:
+
 ```bash
 python <path-to-agent.py>
 ```
@@ -90,27 +95,32 @@ This starts the agent on `http://localhost:3000` (default).
 ### L1.2 - Hello World Agent
 
 **Files:**
+
 - `level-1/L1.2/hello_agent.py` - Functional pattern
 - `level-1/L1.2/hello_class_agent.py` - Class-based pattern
 
 **Test Commands:**
+
 ```bash
 swaig-test level-1/L1.2/hello_agent.py
 swaig-test level-1/L1.2/hello_class_agent.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   No SWAIG functions registered
 ```
 
 **Manual Verification:**
+
 1. ✅ Agent instantiates without errors
 2. ✅ No SWAIG functions (basic hello world)
 3. ✅ Run `python level-1/L1.2/hello_agent.py` - server starts on port 3000
 
 **What to Check:**
+
 - Agent has a name configured
 - Prompt sections are defined
 - Language/voice is configured (en-US, rime.spore)
@@ -122,17 +132,20 @@ Available SWAIG functions:
 **File:** `level-1/L1.4/live_agent.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-1/L1.4/live_agent.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   No SWAIG functions registered
 ```
 
 **Manual Verification:**
+
 1. ✅ Agent instantiates without errors
 2. ✅ Check docstring documents `SWML_BASIC_AUTH_USER` and `SWML_BASIC_AUTH_PASSWORD`
 3. ✅ Prompt has Role and Guidelines sections
@@ -145,11 +158,13 @@ Available SWAIG functions:
 **File:** `level-1/L1.7/order_agent.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-1/L1.7/order_agent.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   get_order_status - Look up an order by order number (LOCAL webhook)
@@ -161,12 +176,14 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Three SWAIG functions registered
 2. ✅ Functions have `fillers` for long operations
 3. ✅ Mock data exists (ORDERS, CUSTOMERS dicts)
 4. ✅ Functions return `SwaigFunctionResult`
 
 **Function Test (Interactive):**
+
 ```bash
 # Start the agent
 python level-1/L1.7/order_agent.py
@@ -186,11 +203,13 @@ curl -X POST http://localhost:3000/swaig \
 **File:** `level-2/L2.1/lab2_1_actions.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.1/lab2_1_actions.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   confirm_appointment - Confirm an appointment (LOCAL webhook)
@@ -199,6 +218,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Functions use `.add_action()` for chaining
 2. ✅ Actions include: `set_meta_data`, `say`, `toggle_record`
 3. ✅ `post_process=True` used where appropriate
@@ -210,11 +230,13 @@ Available SWAIG functions:
 **File:** `level-2/L2.2/lab2_2_datamap.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.2/lab2_2_datamap.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   get_user - Look up user information by ID
@@ -233,6 +255,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Four DataMap functions registered
 2. ✅ Uses `DataMap` class with fluent API
 3. ✅ GET and POST webhooks configured
@@ -246,11 +269,13 @@ Available SWAIG functions:
 **File:** `level-2/L2.3/lab2_3_skills.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.3/lab2_3_skills.py --agent-class SkillsAgent
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   get_current_time - Get the current time... (LOCAL webhook)
@@ -259,6 +284,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ `datetime` skill added with timezone config
 2. ✅ `math` skill added
 3. ✅ Skills auto-register their functions
@@ -269,15 +295,18 @@ Available SWAIG functions:
 ### L2.4 - Custom Skills
 
 **Files:**
+
 - `level-2/L2.4/weather_skill.py` - Custom SkillBase implementation
 - `level-2/L2.4/lab2_4_agent.py` - Agent using the skill
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.4/lab2_4_agent.py --agent-class WeatherAgent
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   get_weather - Get current weather for a city (LOCAL webhook)
@@ -292,6 +321,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ `WeatherSkill` extends `SkillBase`
 2. ✅ Has `SKILL_NAME`, `SKILL_DESCRIPTION`, `SKILL_VERSION`
 3. ✅ Implements `setup()` returning bool
@@ -306,11 +336,13 @@ Available SWAIG functions:
 **File:** `level-2/L2.5/lab2_5_contexts.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.5/lab2_5_contexts.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   get_menu - Get the pizza menu (LOCAL webhook)
@@ -324,6 +356,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Three contexts defined: `greeting`, `ordering`, `checkout`
 2. ✅ Uses `define_contexts()` API
 3. ✅ Steps have `set_text()`, `set_step_criteria()`, `set_functions()`
@@ -337,11 +370,13 @@ Available SWAIG functions:
 **File:** `level-2/L2.6/lab2_6_state.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.6/lab2_6_state.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   identify_customer - Identify customer by phone number (LOCAL webhook)
@@ -350,6 +385,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Uses `update_global_data()` for shared state
 2. ✅ Functions access `raw_data.get("global_data", {})`
 3. ✅ State persists across function calls
@@ -361,11 +397,13 @@ Available SWAIG functions:
 **File:** `level-2/L2.7/lab2_7_recording.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.7/lab2_7_recording.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   handle_consent - Get recording consent from caller (LOCAL webhook)
@@ -376,6 +414,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Agent configured with `record_call=True`
 2. ✅ Uses `toggle_record` action with `pause`/`resume`
 3. ✅ Recording paused for sensitive data (card numbers)
@@ -388,11 +427,13 @@ Available SWAIG functions:
 **File:** `level-2/L2.8/lab2_8_transfer.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.8/lab2_8_transfer.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   list_departments - List all available departments (LOCAL webhook)
@@ -403,6 +444,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Uses `transfer` action with `dest` parameter
 2. ✅ `post_process=True` for transfers
 3. ✅ Context passed via metadata before transfer
@@ -415,6 +457,7 @@ Available SWAIG functions:
 **File:** `level-2/L2.9/lab2_9_multi_agent.py`
 
 **Test Commands:**
+
 ```bash
 swaig-test level-2/L2.9/lab2_9_multi_agent.py --agent-class GeneralAgent
 swaig-test level-2/L2.9/lab2_9_multi_agent.py --agent-class SalesAgent
@@ -422,6 +465,7 @@ swaig-test level-2/L2.9/lab2_9_multi_agent.py --agent-class SupportAgent
 ```
 
 **Manual Verification:**
+
 1. ✅ Three agent classes defined
 2. ✅ Each has unique `route` parameter
 3. ✅ Uses `AgentServer` to register multiple agents
@@ -432,17 +476,20 @@ swaig-test level-2/L2.9/lab2_9_multi_agent.py --agent-class SupportAgent
 ### L2.10 - Docker Deployment
 
 **Files:**
+
 - `level-2/L2.10/agent.py`
 - `level-2/L2.10/Dockerfile`
 - `level-2/L2.10/docker-compose.yml`
 - `level-2/L2.10/.env.example`
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.10/agent.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   get_status - Get system status (LOCAL webhook)
@@ -451,6 +498,7 @@ Available SWAIG functions:
 ```
 
 **Docker Verification:**
+
 ```bash
 cd level-2/L2.10
 docker build -t l2-10-agent .
@@ -459,6 +507,7 @@ docker run -p 3000:3000 l2-10-agent
 ```
 
 **Manual Verification:**
+
 1. ✅ Dockerfile uses Python base image
 2. ✅ `docker-compose.yml` includes health checks
 3. ✅ Environment variables documented
@@ -469,15 +518,18 @@ docker run -p 3000:3000 l2-10-agent
 ### L2.11 - Serverless Deployment
 
 **Files:**
+
 - `level-2/L2.11/handler.py`
 - `level-2/L2.11/serverless.yml`
 
 **Test Command:**
+
 ```bash
 swaig-test level-2/L2.11/handler.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   get_status - Get service status (LOCAL webhook)
@@ -487,6 +539,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Agent class suitable for Lambda/serverless
 2. ✅ `serverless.yml` defines function handler
 3. ✅ Stateless design pattern
@@ -498,15 +551,18 @@ Available SWAIG functions:
 ### L3.1 - Architecture & Design
 
 **Files:**
+
 - `level-3/L3.1/gateway_agent.py`
 - `level-3/L3.1/adr/` (Architecture Decision Records)
 
 **Test Command:**
+
 ```bash
 swaig-test level-3/L3.1/gateway_agent.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   identify_by_phone - Identify patient by phone number (LOCAL webhook)
@@ -518,6 +574,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Clean separation of concerns (methods for each responsibility)
 2. ✅ Security logging without sensitive data
 3. ✅ Multi-factor verification flow
@@ -528,16 +585,19 @@ Available SWAIG functions:
 ### L3.2 - Knowledge Management
 
 **Files:**
+
 - `level-3/L3.2/support_agent.py`
 - `level-3/L3.2/docs/faq.md`
 - `level-3/L3.2/docs/features.md`
 
 **Test Command:**
+
 ```bash
 swaig-test level-3/L3.2/support_agent.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   check_license - Check customer license status by license key
@@ -550,6 +610,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ DataMap functions for external API calls
 2. ✅ Local troubleshooting functions
 3. ✅ Ticket creation with metadata
@@ -561,17 +622,20 @@ Available SWAIG functions:
 ### L3.3 - Performance Optimization
 
 **Files:**
+
 - `level-3/L3.3/slow_agent.py` - Unoptimized version
 - `level-3/L3.3/optimized_agent.py` - Optimized version
 - `level-3/L3.3/performance_baseline.md`
 
 **Test Commands:**
+
 ```bash
 swaig-test level-3/L3.3/slow_agent.py
 swaig-test level-3/L3.3/optimized_agent.py
 ```
 
 **Manual Verification:**
+
 1. ✅ Both agents produce same functions
 2. ✅ Optimized version uses caching
 3. ✅ Optimized version uses async patterns
@@ -584,11 +648,13 @@ swaig-test level-3/L3.3/optimized_agent.py
 **File:** `level-3/L3.4/secure_agent.py`
 
 **Test Command:**
+
 ```bash
 swaig-test level-3/L3.4/secure_agent.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   start_verification - Start account verification (LOCAL webhook)
@@ -599,6 +665,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ PIN verification with hash comparison
 2. ✅ Account lockout after failed attempts
 3. ✅ Recording pause for sensitive data
@@ -611,17 +678,20 @@ Available SWAIG functions:
 ### L3.5 - Observability
 
 **Files:**
+
 - `level-3/L3.5/observable_agent.py`
 - `level-3/L3.5/metrics.py`
 - `level-3/L3.5/alerts.yml`
 - `level-3/L3.5/dashboard.json`
 
 **Test Command:**
+
 ```bash
 swaig-test level-3/L3.5/observable_agent.py
 ```
 
 **Expected Output:**
+
 ```
 Available SWAIG functions:
   get_order_status - Look up order status (LOCAL webhook)
@@ -631,6 +701,7 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
+
 1. ✅ Structured JSON logging
 2. ✅ Prometheus metrics integration
 3. ✅ Function call timing
@@ -666,6 +737,7 @@ level-3/L3.6/
 ### Agent Tests
 
 **Test Commands:**
+
 ```bash
 swaig-test level-3/L3.6/agents/gateway_agent.py
 swaig-test level-3/L3.6/agents/orders_agent.py
@@ -673,6 +745,7 @@ swaig-test level-3/L3.6/agents/support_agent.py
 ```
 
 **Gateway Agent Expected:**
+
 ```
 Available SWAIG functions:
   identify_caller - Identify caller by phone (LOCAL webhook)
@@ -682,6 +755,7 @@ Available SWAIG functions:
 ```
 
 **Orders Agent Expected:**
+
 ```
 Available SWAIG functions:
   get_order_status - Get order status (LOCAL webhook)
@@ -692,6 +766,7 @@ Available SWAIG functions:
 ```
 
 **Support Agent Expected:**
+
 ```
 Available SWAIG functions:
   troubleshoot - Troubleshoot an issue (LOCAL webhook)
@@ -709,6 +784,7 @@ pytest tests/test_agents.py -v
 ```
 
 **Expected Results:**
+
 ```
 tests/test_agents.py::TestAuthUtilities::test_hash_pin PASSED
 tests/test_agents.py::TestAuthUtilities::test_verify_customer PASSED
@@ -729,6 +805,7 @@ python main.py
 ```
 
 **Verify endpoints:**
+
 ```bash
 # Health check
 curl http://localhost:3000/health
@@ -758,6 +835,7 @@ docker-compose up --build
 ### Common Issues
 
 **1. Module not found: signalwire_agents**
+
 ```bash
 # Ensure venv is activated
 source venv/bin/activate
@@ -765,24 +843,28 @@ pip install signalwire-agents
 ```
 
 **2. Multiple service classes found**
+
 ```bash
 # Specify the class explicitly
 swaig-test file.py --agent-class ClassName
 ```
 
 **3. Skill loading failed**
+
 ```bash
 # Some skills require additional packages
 pip install <required-package>
 ```
 
 **4. Permission denied on Docker**
+
 ```bash
 # Add user to docker group or use sudo
 sudo docker-compose up
 ```
 
 **5. Port already in use**
+
 ```bash
 # Change port in environment or kill existing process
 export PORT=3001
@@ -840,6 +922,7 @@ echo "=== All Tests Complete ==="
 ```
 
 Save as `run_all_tests.sh` and execute:
+
 ```bash
 chmod +x run_all_tests.sh
 ./run_all_tests.sh

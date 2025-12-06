@@ -7,6 +7,7 @@ This document identifies common anti-patterns in voice agent development and pro
 ## Anti-Pattern 1: Monolithic Prompt
 
 ### Problem
+
 ```python
 # BAD: Everything in one massive prompt
 self.prompt_add_section(
@@ -28,6 +29,7 @@ self.prompt_add_section(
 - Agent confusion about priorities
 
 ### Correction
+
 ```python
 # GOOD: Concise, structured prompt
 self.prompt_add_section("Role", "Customer service agent for TechCorp.")
@@ -47,6 +49,7 @@ self.prompt_add_section(
 ## Anti-Pattern 2: Sequential External Calls
 
 ### Problem
+
 ```python
 # BAD: Sequential API calls block the response
 def check_inventory(sku: str):
@@ -58,6 +61,7 @@ def check_inventory(sku: str):
 ```
 
 ### Correction
+
 ```python
 # GOOD: Parallel API calls
 import concurrent.futures
@@ -79,6 +83,7 @@ def check_inventory(sku: str):
 ## Anti-Pattern 3: Missing Timeouts
 
 ### Problem
+
 ```python
 # BAD: No timeout on external call
 def get_weather(city: str):
@@ -87,6 +92,7 @@ def get_weather(city: str):
 ```
 
 ### Correction
+
 ```python
 # GOOD: Timeout with graceful fallback
 def get_weather(city: str):
@@ -105,6 +111,7 @@ def get_weather(city: str):
 ## Anti-Pattern 4: Sensitive Data in Logs
 
 ### Problem
+
 ```python
 # BAD: Logging sensitive information
 def process_payment(card_number: str, cvv: str):
@@ -113,6 +120,7 @@ def process_payment(card_number: str, cvv: str):
 ```
 
 ### Correction
+
 ```python
 # GOOD: Log safely
 def process_payment(card_number: str, cvv: str):
@@ -126,6 +134,7 @@ def process_payment(card_number: str, cvv: str):
 ## Anti-Pattern 5: No Verification Before PHI Access
 
 ### Problem
+
 ```python
 # BAD: Immediate PHI access without verification
 def get_medical_records(patient_id: str):
@@ -134,6 +143,7 @@ def get_medical_records(patient_id: str):
 ```
 
 ### Correction
+
 ```python
 # GOOD: Check verification first
 def get_medical_records(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
@@ -161,6 +171,7 @@ def get_medical_records(args: dict, raw_data: dict = None) -> SwaigFunctionResul
 ## Anti-Pattern 6: Hardcoded Configuration
 
 ### Problem
+
 ```python
 # BAD: Hardcoded values
 class MyAgent(AgentBase):
@@ -170,6 +181,7 @@ class MyAgent(AgentBase):
 ```
 
 ### Correction
+
 ```python
 # GOOD: Environment configuration
 import os
@@ -188,6 +200,7 @@ class MyAgent(AgentBase):
 ## Anti-Pattern 7: No Fillers for Slow Operations
 
 ### Problem
+
 ```python
 # BAD: Silent while processing
 @self.tool(description="Search database")
@@ -197,6 +210,7 @@ def search_records(query: str):
 ```
 
 ### Correction
+
 ```python
 # GOOD: Fillers keep user engaged
 @self.tool(
@@ -217,6 +231,7 @@ def search_records(query: str):
 ## Anti-Pattern 8: Ignoring Post-Process for Transfers
 
 ### Problem
+
 ```python
 # BAD: Transfer interrupts response
 def transfer_call(department: str):
@@ -228,6 +243,7 @@ def transfer_call(department: str):
 ```
 
 ### Correction
+
 ```python
 # GOOD: Post-process allows message to complete
 def transfer_call(department: str):

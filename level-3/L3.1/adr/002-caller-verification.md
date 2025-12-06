@@ -1,15 +1,19 @@
 # ADR 002: Caller Verification Approach
 
 ## Status
+
 Accepted
 
 ## Context
+
 Healthcare regulations (HIPAA) require verification of caller identity before disclosing Protected Health Information (PHI). We need a verification approach that is:
+
 - Secure (prevents unauthorized access)
 - User-friendly (doesn't frustrate legitimate callers)
 - Auditable (provides compliance trail)
 
 ## Decision
+
 We will implement a **Two-Factor Verification** approach:
 
 1. **Factor 1**: Something they have (caller ID / registered phone)
@@ -109,5 +113,6 @@ DOB + Partial SSN was selected because:
 - Retention per HIPAA requirements
 
 ## References
+
 - HIPAA Security Rule § 164.312(d)
 - Healthcare Industry Verification Standards

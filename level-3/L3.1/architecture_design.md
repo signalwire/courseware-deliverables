@@ -82,6 +82,7 @@ This document describes the architecture for a healthcare contact center system 
 ## Security Architecture
 
 ### Authentication Layers
+
 1. **Endpoint Authentication**: Basic auth on all SWML endpoints
 2. **Caller Verification**: DOB + last 4 SSN before accessing PHI
 3. **Session Tokens**: Verification state persisted in metadata
@@ -94,6 +95,7 @@ This document describes the architecture for a healthcare contact center system 
 - Minimum necessary principle applied
 
 ### Data Flow Security
+
 ```
 Caller → Gateway (TLS) → Verification → [Verified State] → Specialist Agent
                                               ↓
@@ -134,6 +136,7 @@ Caller → Gateway (TLS) → Verification → [Verified State] → Specialist Ag
 ## Error Handling
 
 ### Graceful Degradation
+
 1. Agent failure → Transfer to human operator
 2. Verification failure → Offer callback
 3. API timeout → Cached response + escalation

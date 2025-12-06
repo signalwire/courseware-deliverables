@@ -5,6 +5,7 @@ A production-ready multi-agent voice AI system demonstrating all Level 1-3 conce
 ## Project Overview
 
 This capstone implements an enterprise contact center with:
+
 - Gateway agent for call routing and verification
 - Orders agent for order management
 - Support agent for technical assistance

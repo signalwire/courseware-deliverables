@@ -1,10 +1,13 @@
 # ADR 003: State Persistence Strategy
 
 ## Status
+
 Accepted
 
 ## Context
+
 Our multi-agent system needs to maintain state across:
+
 - Function calls within a single agent
 - Transfers between agents
 - Potential reconnections
@@ -12,6 +15,7 @@ Our multi-agent system needs to maintain state across:
 We need a strategy that is fast, reliable, and doesn't leak sensitive data.
 
 ## Decision
+
 We will use a **Hybrid State Management** approach:
 
 1. **Call Metadata** for in-call state (primary)
@@ -85,6 +89,7 @@ Hybrid approach selected because:
 ## Data Classification
 
 ### Metadata (In-Call)
+
 ```json
 {
   "verified": true,
@@ -137,5 +142,6 @@ Hybrid approach selected because:
 4. Log state changes for audit trail (no PHI values)
 
 ## References
+
 - SignalWire Metadata Documentation
 - HIPAA Minimum Necessary Standard

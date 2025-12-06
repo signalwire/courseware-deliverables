@@ -1,12 +1,15 @@
 # ADR 001: Multi-Agent Structure
 
 ## Status
+
 Accepted
 
 ## Context
+
 We need to design the agent architecture for a healthcare contact center that handles appointments, billing, and medical inquiries. The system must be maintainable, scalable, and compliant with HIPAA regulations.
 
 ## Decision
+
 We will use a **Gateway Pattern** with specialized agents:
 
 1. **Single Gateway Agent** as the entry point
@@ -65,5 +68,6 @@ The Gateway Pattern was selected because:
 - Use infrastructure-as-code for deployment
 
 ## References
+
 - SignalWire Multi-Agent Documentation
 - Healthcare Contact Center Best Practices

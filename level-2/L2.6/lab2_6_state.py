@@ -86,7 +86,7 @@ class ServiceAgent(AgentBase):
                         f"{greeting}, {customer['name']}! "
                         f"I see you're a {customer['tier']} member. How can I help?"
                     )
-                    .add_action("set_meta_data", {
+                    .update_global_data({
                         "customer_id": customer["id"],
                         "customer_name": customer["name"],
                         "customer_tier": customer["tier"],
@@ -133,7 +133,7 @@ class ServiceAgent(AgentBase):
                     f"I've created ticket {ticket_id} for you, {customer_name}. "
                     "Is there anything else about this issue?"
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "ticket_id": ticket_id,
                     "ticket_issue": issue,
                     "ticket_notes": [],
@@ -174,7 +174,7 @@ class ServiceAgent(AgentBase):
                     f"Added note to ticket {ticket_id}. "
                     f"Total notes: {len(notes)}."
                 )
-                .add_action("set_meta_data", {"ticket_notes": notes})
+                .update_global_data({"ticket_notes": notes})
             )
 
         @self.tool(description="Get ticket summary")
@@ -217,7 +217,7 @@ class ServiceAgent(AgentBase):
                     f"Ticket {ticket_id} has been escalated. "
                     "A supervisor will contact you within 2 hours."
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "escalated": True,
                     "escalation_reason": reason,
                     "escalation_time": datetime.now().isoformat()

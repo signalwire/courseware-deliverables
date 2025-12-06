@@ -198,7 +198,7 @@ class SupportAgent(AgentBase):
                     "or 4 hours for high priority. "
                     "Is there anything else I can help with?"
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "ticket_id": ticket_id,
                     "ticket_description": description,
                     "ticket_priority": priority,
@@ -234,7 +234,7 @@ class SupportAgent(AgentBase):
                     "Your input helps us improve. "
                     "Would you like me to create a ticket for further assistance?"
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "feedback_question": question,
                     "feedback_content": feedback,
                     "feedback_time": datetime.now().isoformat()
@@ -252,13 +252,14 @@ class SupportAgent(AgentBase):
             return (
                 SwaigFunctionResult(
                     "I'm connecting you with a human support agent. "
-                    "Please hold while I transfer your call."
+                    "Please hold while I transfer your call.",
+                    post_process=True
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "escalated": True,
                     "escalation_time": datetime.now().isoformat()
                 })
-                .add_action("transfer", {"dest": "/human-support"}, post_process=True)
+                .connect("/human-support", final=True)
             )
 
 

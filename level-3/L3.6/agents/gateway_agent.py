@@ -92,8 +92,8 @@ class GatewayAgent(AgentBase):
                         f"Hello {customer['name']}! "
                         "Please verify your PIN for security."
                     )
-                    .add_action("toggle_record", {"state": "pause"})
-                    .add_action("set_meta_data", {
+                    .stop_record_call(control_id="main")
+                    .update_global_data({
                         "pending_customer": customer["id"],
                         "pending_name": customer["name"],
                         "pending_pin_hash": customer["pin_hash"],
@@ -137,8 +137,8 @@ class GatewayAgent(AgentBase):
                         f"Verified! Welcome {meta['pending_name']}. "
                         "How can I help? Orders or technical support?"
                     )
-                    .add_action("toggle_record", {"state": "resume"})
-                    .add_action("set_meta_data", {
+                    .record_call(control_id="main", stereo=True, format="mp3")
+                    .update_global_data({
                         "verified": True,
                         "customer_id": customer_id,
                         "customer_name": meta["pending_name"]
@@ -150,12 +150,12 @@ class GatewayAgent(AgentBase):
                 log_security_event("ACCOUNT_LOCKED", {"call_id": call_id})
                 return (
                     SwaigFunctionResult("Too many attempts. Goodbye.")
-                    .add_action("hangup", {})
+                    .hangup()
                 )
 
             return (
                 SwaigFunctionResult(f"Incorrect. {self.MAX_ATTEMPTS - attempts} left.")
-                .add_action("set_meta_data", {"pin_attempts": attempts})
+                .update_global_data({"pin_attempts": attempts})
             )
 
         @self.tool(description="Route to orders department")
@@ -166,8 +166,8 @@ class GatewayAgent(AgentBase):
 
             record_transfer("gateway", "orders")
             return (
-                SwaigFunctionResult("Connecting to orders.")
-                .add_action("transfer", {"dest": "/orders"}, post_process=True)
+                SwaigFunctionResult("Connecting to orders.", post_process=True)
+                .connect("/orders", final=True)
             )
 
         @self.tool(description="Route to support department")
@@ -178,8 +178,8 @@ class GatewayAgent(AgentBase):
 
             record_transfer("gateway", "support")
             return (
-                SwaigFunctionResult("Connecting to support.")
-                .add_action("transfer", {"dest": "/support"}, post_process=True)
+                SwaigFunctionResult("Connecting to support.", post_process=True)
+                .connect("/support", final=True)
             )
 
 

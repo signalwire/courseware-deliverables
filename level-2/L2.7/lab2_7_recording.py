@@ -12,7 +12,12 @@ class PaymentAgent(AgentBase):
     """Payment processing agent with recording controls."""
 
     def __init__(self):
-        super().__init__(name="payment-agent")
+        super().__init__(
+            name="payment-agent",
+            record_call=True,
+            record_format="mp3",
+            record_stereo=True  # Separate caller/agent channels
+        )
 
         self.prompt_add_section(
             "Role",
@@ -32,16 +37,7 @@ class PaymentAgent(AgentBase):
 
         self.add_language("English", "en-US", "rime.spore")
 
-        self._configure_recording()
         self._setup_functions()
-
-    def _configure_recording(self):
-        """Configure call recording settings."""
-        self.set_params({
-            "record_call": True,
-            "record_format": "mp3",
-            "record_stereo": True  # Separate caller/agent channels
-        })
 
     def _setup_functions(self):
         """Define payment and recording control functions."""
@@ -66,8 +62,8 @@ class PaymentAgent(AgentBase):
                     SwaigFunctionResult(
                         "Thank you for your consent. How can I help you today?"
                     )
-                    .add_action("set_meta_data", {"recording_consent": True})
-                    .add_action("toggle_record", {"state": "start"})
+                    .update_global_data({"recording_consent": True})
+                    .record_call(control_id="main", stereo=True, format="mp3")
                 )
             else:
                 return (
@@ -75,7 +71,7 @@ class PaymentAgent(AgentBase):
                         "No problem, this call will not be recorded. "
                         "How can I help you today?"
                     )
-                    .add_action("set_meta_data", {"recording_consent": False})
+                    .update_global_data({"recording_consent": False})
                 )
 
         @self.tool(description="Prepare to collect payment card")
@@ -85,8 +81,8 @@ class PaymentAgent(AgentBase):
                     "I'm pausing the recording for your security. "
                     "Please provide your card number."
                 )
-                .add_action("toggle_record", {"state": "pause"})
-                .add_action("set_meta_data", {"payment_in_progress": True})
+                .stop_record_call(control_id="main")
+                .update_global_data({"payment_in_progress": True})
             )
 
         @self.tool(
@@ -127,8 +123,8 @@ class PaymentAgent(AgentBase):
                     f"Payment processed for card ending in {last_four}. "
                     "Recording has resumed. Is there anything else?"
                 )
-                .add_action("toggle_record", {"state": "resume"})
-                .add_action("set_meta_data", {
+                .record_call(control_id="main", stereo=True, format="mp3")
+                .update_global_data({
                     "payment_in_progress": False,
                     "payment_processed": True,
                     "card_last_four": last_four
@@ -142,8 +138,8 @@ class PaymentAgent(AgentBase):
                     "Payment cancelled. Recording has resumed. "
                     "How else can I help you?"
                 )
-                .add_action("toggle_record", {"state": "resume"})
-                .add_action("set_meta_data", {"payment_in_progress": False})
+                .record_call(control_id="main", stereo=True, format="mp3")
+                .update_global_data({"payment_in_progress": False})
             )
 
         @self.tool(
@@ -172,7 +168,7 @@ class PaymentAgent(AgentBase):
                     f"To process a payment of ${amount:.2f} for {description}, "
                     "I'll need your card details. Recording will be paused."
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "pending_amount": amount,
                     "payment_description": description
                 })

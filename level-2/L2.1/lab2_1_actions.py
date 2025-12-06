@@ -55,11 +55,12 @@ class AppointmentAgent(AgentBase):
                     f"Your appointment is confirmed for {date} at {time}. "
                     "I've sent a confirmation to your phone."
                 )
-                .add_action("send_sms", {
-                    "to_number": phone,
-                    "message": f"Appointment confirmed: {date} at {time}"
-                })
-                .add_action("set_meta_data", {
+                .send_sms(
+                    to_number=phone,
+                    from_number="+15559999999",
+                    body=f"Appointment confirmed: {date} at {time}"
+                )
+                .update_global_data({
                     "appointment_date": date,
                     "appointment_time": time,
                     "confirmed": True
@@ -85,13 +86,14 @@ class AppointmentAgent(AgentBase):
             return (
                 SwaigFunctionResult(
                     "I've scheduled a callback for you. "
-                    "One of our team members will reach out soon."
+                    "One of our team members will reach out soon.",
+                    post_process=True
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "callback_phone": phone,
                     "callback_reason": reason,
                     "callback_scheduled": True
-                }, post_process=True)
+                })
             )
 
         @self.tool(
@@ -109,12 +111,11 @@ class AppointmentAgent(AgentBase):
             return (
                 SwaigFunctionResult(
                     "I understand this needs supervisor attention. "
-                    "Let me transfer you now."
+                    "Let me transfer you now.",
+                    post_process=True
                 )
-                .add_action("set_meta_data", {"escalation_reason": reason})
-                .add_action("transfer", {
-                    "dest": "+15551234567"
-                }, post_process=True)
+                .update_global_data({"escalation_reason": reason})
+                .connect("+15551234567", final=True)
             )
 
         @self.tool(
@@ -139,11 +140,12 @@ class AppointmentAgent(AgentBase):
                     "I've sent a confirmation to your phone. "
                     "Would you like to reschedule?"
                 )
-                .add_action("send_sms", {
-                    "to_number": phone,
-                    "message": f"Appointment {appointment_id} cancelled."
-                })
-                .add_action("set_meta_data", {
+                .send_sms(
+                    to_number=phone,
+                    from_number="+15559999999",
+                    body=f"Appointment {appointment_id} cancelled."
+                )
+                .update_global_data({
                     "cancelled_appointment": appointment_id,
                     "cancellation_confirmed": True
                 })

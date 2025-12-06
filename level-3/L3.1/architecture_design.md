@@ -13,11 +13,11 @@ This document describes the architecture for a healthcare contact center system 
                                    └────────┬────────┘
                                             │
                                             ▼
-┌──────────────────────────────────────────────────────────────────┐
-│                        Gateway Agent                              │
-│  - Call routing                                                   │
-│  - Initial triage                                                 │
-│  - Patient identification                                         │
+┌─────────────────────────────────────────────────────────────────┐
+│                        Gateway Agent                            │
+│  - Call routing                                                 │
+│  - Initial triage                                               │
+│  - Patient identification                                       │
 └────────┬─────────────────┬─────────────────┬────────────────────┘
          │                 │                 │
          ▼                 ▼                 ▼
@@ -29,16 +29,16 @@ This document describes the architecture for a healthcare contact center system 
 │ - Reschedule│   │ - Payments  │   │ - Questions │
 │ - Cancel    │   │ - Insurance │   │ - Records   │
 └─────────────┘   └─────────────┘   └─────────────┘
-         │                 │                 │
+         │                │                │
          └────────────────┼────────────────┘
                           │
                           ▼
               ┌───────────────────┐
-              │   Shared Services  │
-              │  - Authentication  │
-              │  - State Manager   │
-              │  - Audit Logger    │
-              │  - PII Handler     │
+              │   Shared Services │
+              │  - Authentication │
+              │  - State Manager  │
+              │  - Audit Logger   │
+              │  - PII Handler    │
               └───────────────────┘
 ```
 

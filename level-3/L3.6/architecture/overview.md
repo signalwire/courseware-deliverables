@@ -63,7 +63,7 @@ This document describes the architecture for the Enterprise Contact Center capst
                            │
                            ▼
 ┌──────────────────────────────────────────────────────┐
-│                    Gateway Agent                      │
+│                    Gateway Agent                     │
 │  1. Receive call                                     │
 │  2. Identify caller (phone lookup)                   │
 │  3. Verify identity (PIN/DOB)                        │

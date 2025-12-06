@@ -48,14 +48,14 @@ class GeneralAgent(AgentBase):
         def route_to_sales() -> SwaigFunctionResult:
             return (
                 SwaigFunctionResult("Connecting you to our sales team.")
-                .add_action("transfer", {"dest": "/sales"})
+                .connect("/sales", final=True)
             )
 
         @self.tool(description="Route to support specialist")
         def route_to_support() -> SwaigFunctionResult:
             return (
                 SwaigFunctionResult("Connecting you to technical support.")
-                .add_action("transfer", {"dest": "/support"})
+                .connect("/support", final=True)
             )
 
 
@@ -139,7 +139,7 @@ class SalesAgent(AgentBase):
                     f"Great! I've started a 14-day trial of {plan} for {email}. "
                     "Check your inbox for login details."
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "trial_email": email,
                     "trial_plan": plan,
                     "lead_captured": True
@@ -216,7 +216,7 @@ class SupportAgent(AgentBase):
                     f"Created ticket {ticket_id}. "
                     "We'll respond within 24 hours for standard issues."
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "ticket_id": ticket_id,
                     "ticket_issue": issue,
                     "ticket_priority": priority

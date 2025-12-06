@@ -130,7 +130,7 @@ class HealthcareGatewayAgent(AgentBase):
                         f"{global_data['greeting']}, {patient['name']}. "
                         "For security, please verify your date of birth."
                     )
-                    .add_action("set_meta_data", {
+                    .update_global_data({
                         "pending_patient_id": patient["id"],
                         "pending_patient_name": patient["name"],
                         "pending_dob": patient["dob"],
@@ -183,8 +183,8 @@ class HealthcareGatewayAgent(AgentBase):
                         "please provide the last 4 digits of your SSN. "
                         "I'm pausing the recording for your privacy."
                     )
-                    .add_action("toggle_record", {"state": "pause"})
-                    .add_action("set_meta_data", {"dob_verified": True})
+                    .stop_record_call(control_id="main")
+                    .update_global_data({"dob_verified": True})
                 )
 
             attempts = meta.get("verification_attempts", 0) + 1
@@ -198,7 +198,7 @@ class HealthcareGatewayAgent(AgentBase):
                         "Too many incorrect attempts. "
                         "Please call back or visit the clinic with ID."
                     )
-                    .add_action("hangup", {})
+                    .hangup()
                 )
 
             return (
@@ -206,7 +206,7 @@ class HealthcareGatewayAgent(AgentBase):
                     f"That doesn't match our records. "
                     f"{self.MAX_VERIFICATION_ATTEMPTS - attempts} attempts remaining."
                 )
-                .add_action("set_meta_data", {"verification_attempts": attempts})
+                .update_global_data({"verification_attempts": attempts})
             )
 
         @self.tool(
@@ -247,8 +247,8 @@ class HealthcareGatewayAgent(AgentBase):
                         "Recording has resumed. How can I help you today? "
                         "I can help with appointments, billing, or medical questions."
                     )
-                    .add_action("toggle_record", {"state": "resume"})
-                    .add_action("set_meta_data", {
+                    .record_call(control_id="main", stereo=True, format="mp3")
+                    .update_global_data({
                         "verified": True,
                         "patient_id": patient_id,
                         "patient_name": patient_name,
@@ -267,15 +267,15 @@ class HealthcareGatewayAgent(AgentBase):
                     SwaigFunctionResult(
                         "Too many incorrect attempts. Account locked."
                     )
-                    .add_action("toggle_record", {"state": "resume"})
-                    .add_action("hangup", {})
+                    .record_call(control_id="main", stereo=True, format="mp3")
+                    .hangup()
                 )
 
             return (
                 SwaigFunctionResult(
                     f"That doesn't match. {self.MAX_VERIFICATION_ATTEMPTS - attempts} attempts remaining."
                 )
-                .add_action("set_meta_data", {"verification_attempts": attempts})
+                .update_global_data({"verification_attempts": attempts})
             )
 
         @self.tool(description="Route to appointments department")
@@ -288,8 +288,8 @@ class HealthcareGatewayAgent(AgentBase):
                 )
 
             return (
-                SwaigFunctionResult("Connecting you to scheduling.")
-                .add_action("transfer", {"dest": "/appointments"}, post_process=True)
+                SwaigFunctionResult("Connecting you to scheduling.", post_process=True)
+                .connect("/appointments", final=True)
             )
 
         @self.tool(description="Route to billing department")
@@ -302,8 +302,8 @@ class HealthcareGatewayAgent(AgentBase):
                 )
 
             return (
-                SwaigFunctionResult("Connecting you to billing.")
-                .add_action("transfer", {"dest": "/billing"}, post_process=True)
+                SwaigFunctionResult("Connecting you to billing.", post_process=True)
+                .connect("/billing", final=True)
             )
 
         @self.tool(description="Route to medical team")
@@ -316,8 +316,8 @@ class HealthcareGatewayAgent(AgentBase):
                 )
 
             return (
-                SwaigFunctionResult("Connecting you to our medical team.")
-                .add_action("transfer", {"dest": "/medical"}, post_process=True)
+                SwaigFunctionResult("Connecting you to our medical team.", post_process=True)
+                .connect("/medical", final=True)
             )
 
 

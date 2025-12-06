@@ -49,10 +49,14 @@ class SecureBankingAgent(AgentBase):
     LOCKOUT_DURATION = 900  # 15 minutes
 
     def __init__(self):
-        super().__init__(name="secure-banking")
+        super().__init__(
+            name="secure-banking",
+            record_call=True,
+            record_format="mp3",
+            record_stereo=True
+        )
 
         self._configure_prompts()
-        self._configure_recording()
 
         self.add_language("English", "en-US", "rime.spore")
         self._setup_functions()
@@ -84,14 +88,6 @@ class SecureBankingAgent(AgentBase):
                 "NEVER bypass verification requirements"
             ]
         )
-
-    def _configure_recording(self):
-        """Configure call recording with security settings."""
-        self.set_params({
-            "record_call": True,
-            "record_format": "mp3",
-            "record_stereo": True
-        })
 
     def _log_security_event(self, event_type: str, data: dict):
         """Log security event without sensitive data."""
@@ -183,8 +179,8 @@ class SecureBankingAgent(AgentBase):
                     "For security, I need to verify your PIN. "
                     "Recording is being paused."
                 )
-                .add_action("toggle_record", {"state": "pause"})
-                .add_action("set_meta_data", {
+                .stop_record_call(control_id="main")
+                .update_global_data({
                     "pending_account": account_number,
                     "pin_attempts": 0,
                     "verified": False
@@ -227,8 +223,8 @@ class SecureBankingAgent(AgentBase):
                         "Your account has been locked for security. "
                         "Please call back or visit a branch with ID."
                     )
-                    .add_action("toggle_record", {"state": "resume"})
-                    .add_action("hangup", {})
+                    .record_call(control_id="main", stereo=True, format="mp3")
+                    .hangup()
                 )
 
             # Verify PIN
@@ -244,8 +240,8 @@ class SecureBankingAgent(AgentBase):
                         f"Thank you, {customer['name']}. Your identity is verified. "
                         "Recording has resumed. How can I help you today?"
                     )
-                    .add_action("toggle_record", {"state": "resume"})
-                    .add_action("set_meta_data", {
+                    .record_call(control_id="main", stereo=True, format="mp3")
+                    .update_global_data({
                         "verified": True,
                         "customer_name": customer["name"],
                         "account_id": account_id,
@@ -268,16 +264,16 @@ class SecureBankingAgent(AgentBase):
                         SwaigFunctionResult(
                             f"Incorrect PIN. {remaining} attempt(s) remaining."
                         )
-                        .add_action("set_meta_data", {"pin_attempts": attempts})
+                        .update_global_data({"pin_attempts": attempts})
                     )
                 else:
                     return (
                         SwaigFunctionResult(
                             "Too many incorrect attempts. Account locked for security."
                         )
-                        .add_action("toggle_record", {"state": "resume"})
-                        .add_action("set_meta_data", {"pin_attempts": attempts})
-                        .add_action("hangup", {})
+                        .record_call(control_id="main", stereo=True, format="mp3")
+                        .update_global_data({"pin_attempts": attempts})
+                        .hangup()
                     )
 
         @self.tool(description="Get account balance")
@@ -332,8 +328,8 @@ class SecureBankingAgent(AgentBase):
                     f"To process a payment of ${amount:.2f}, "
                     "I need your card details. Recording is paused for security."
                 )
-                .add_action("toggle_record", {"state": "pause"})
-                .add_action("set_meta_data", {
+                .stop_record_call(control_id="main")
+                .update_global_data({
                     "payment_amount": amount,
                     "payment_in_progress": True
                 })
@@ -387,8 +383,8 @@ class SecureBankingAgent(AgentBase):
                     f"Payment of ${amount:.2f} processed on card ending {last_four}. "
                     "Recording has resumed. Is there anything else?"
                 )
-                .add_action("toggle_record", {"state": "resume"})
-                .add_action("set_meta_data", {
+                .record_call(control_id="main", stereo=True, format="mp3")
+                .update_global_data({
                     "payment_in_progress": False,
                     "payment_completed": True,
                     "payment_last_four": last_four

@@ -148,7 +148,7 @@ class SupportAgent(AgentBase):
                     f"Priority: {priority}. "
                     f"We'll respond within {response_time[priority]}."
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "ticket_id": ticket_id,
                     "ticket_issue": issue,
                     "ticket_priority": priority
@@ -182,7 +182,7 @@ class SupportAgent(AgentBase):
 
             return (
                 SwaigFunctionResult(f"Note added to {ticket_id}.")
-                .add_action("set_meta_data", {"ticket_notes": notes})
+                .update_global_data({"ticket_notes": notes})
             )
 
         @self.tool(description="Escalate to specialist")
@@ -192,13 +192,14 @@ class SupportAgent(AgentBase):
 
             return (
                 SwaigFunctionResult(
-                    "Connecting you to a senior specialist. Please hold."
+                    "Connecting you to a senior specialist. Please hold.",
+                    post_process=True
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "escalated": True,
                     "escalation_time": datetime.now().isoformat()
                 })
-                .add_action("transfer", {"dest": "/specialist"}, post_process=True)
+                .connect("/specialist", final=True)
             )
 
         @self.tool(description="Get system status")

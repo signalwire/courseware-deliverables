@@ -294,7 +294,7 @@ class ObservableAgent(AgentBase):
 
             return (
                 SwaigFunctionResult(f"Created ticket {ticket_id}.")
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "ticket_id": ticket_id,
                     "ticket_priority": priority
                 })
@@ -335,8 +335,8 @@ class ObservableAgent(AgentBase):
                 ).inc()
 
             return (
-                SwaigFunctionResult(f"Transferring to {department}.")
-                .add_action("transfer", {"dest": f"/agents/{department}"}, post_process=True)
+                SwaigFunctionResult(f"Transferring to {department}.", post_process=True)
+                .connect(f"/agents/{department}", final=True)
             )
 
         @self.tool(description="Get system status")

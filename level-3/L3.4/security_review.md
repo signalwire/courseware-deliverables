@@ -5,7 +5,7 @@ This document provides a security review checklist for the secure banking agent 
 ## Authentication
 
 - [x] Endpoint authentication configured via environment variables
-- [x] Credentials loaded from `AUTH_USER` and `AUTH_PASSWORD` env vars
+- [x] Credentials loaded from `SWML_BASIC_AUTH_USER` and `SWML_BASIC_AUTH_PASSWORD` env vars
 - [x] No hardcoded secrets in code
 - [x] Basic auth applied to SWML endpoints
 

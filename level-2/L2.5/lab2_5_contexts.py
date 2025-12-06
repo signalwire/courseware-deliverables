@@ -95,7 +95,7 @@ class PizzaAgent(AgentBase):
             return (
                 SwaigFunctionResult("Great! What pizza would you like?")
                 .add_action("context_switch", {"context": "ordering"})
-                .add_action("set_meta_data", {"order_started": True, "items": []})
+                .update_global_data({"order_started": True, "items": []})
             )
 
         @self.tool(
@@ -136,7 +136,7 @@ class PizzaAgent(AgentBase):
                     f"Added {size} {pizza_type} pizza (${price:.2f}). "
                     f"You have {len(items)} item(s). Would you like anything else?"
                 )
-                .add_action("set_meta_data", {"items": items})
+                .update_global_data({"items": items})
             )
 
         @self.tool(description="Remove the last item from the order")
@@ -153,7 +153,7 @@ class PizzaAgent(AgentBase):
                     f"Removed {removed['size']} {removed['type']}. "
                     f"You have {len(items)} item(s) remaining."
                 )
-                .add_action("set_meta_data", {"items": items})
+                .update_global_data({"items": items})
             )
 
         @self.tool(description="Finish ordering and proceed to checkout")
@@ -177,7 +177,7 @@ class PizzaAgent(AgentBase):
                     f"Total: ${total:.2f}. Ready to checkout?"
                 )
                 .add_action("context_switch", {"context": "checkout"})
-                .add_action("set_meta_data", {"total": total})
+                .update_global_data({"total": total})
             )
 
         @self.tool(description="Confirm and place the order")
@@ -195,14 +195,14 @@ class PizzaAgent(AgentBase):
                     f"Order confirmed! {order_summary}. "
                     f"Total: ${total:.2f}. Ready in 20 minutes. Thank you!"
                 )
-                .add_action("set_meta_data", {"order_confirmed": True})
+                .update_global_data({"order_confirmed": True})
             )
 
         @self.tool(description="Cancel the order")
         def cancel_order() -> SwaigFunctionResult:
             return (
                 SwaigFunctionResult("Order cancelled. Come back anytime!")
-                .add_action("set_meta_data", {"items": [], "total": 0})
+                .update_global_data({"items": [], "total": 0})
                 .add_action("context_switch", {"context": "greeting"})
             )
 

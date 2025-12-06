@@ -173,7 +173,7 @@ class OrdersAgent(AgentBase):
                     f"Return {return_id} created for order {order_id}. "
                     "You'll receive a shipping label by email within 24 hours."
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "return_id": return_id,
                     "return_order": order_id,
                     "return_reason": reason

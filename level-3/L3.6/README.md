@@ -116,8 +116,8 @@ capstone/
 | `SIGNALWIRE_SPACE_NAME` | SignalWire space | Yes |
 | `SIGNALWIRE_PROJECT_ID` | Project ID | Yes |
 | `SIGNALWIRE_TOKEN` | API token | Yes |
-| `AUTH_USER` | Basic auth username | Yes |
-| `AUTH_PASSWORD` | Basic auth password | Yes |
+| `SWML_BASIC_AUTH_USER` | Basic auth username (auto-detected by SDK) | Yes |
+| `SWML_BASIC_AUTH_PASSWORD` | Basic auth password (auto-detected by SDK) | Yes |
 | `LOG_LEVEL` | Logging level | No (default: INFO) |
 | `METRICS_PORT` | Prometheus port | No (default: 9090) |
 

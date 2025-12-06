@@ -148,7 +148,7 @@ class ReceptionistAgent(AgentBase):
 
             return (
                 SwaigFunctionResult(f"Connecting you to {department} now.")
-                .add_action("transfer", {"dest": dept_info["number"]})
+                .connect(dept_info["number"], final=True)
             )
 
         @self.tool(
@@ -200,10 +200,11 @@ class ReceptionistAgent(AgentBase):
             return (
                 SwaigFunctionResult(
                     f"I'm transferring you to {department}. "
-                    f"I'll let them know about your {reason}."
+                    f"I'll let them know about your {reason}.",
+                    post_process=True
                 )
-                .add_action("set_meta_data", context)
-                .add_action("transfer", {"dest": dept_info["number"]}, post_process=True)
+                .update_global_data(context)
+                .connect(dept_info["number"], final=True)
             )
 
         @self.tool(
@@ -237,7 +238,7 @@ class ReceptionistAgent(AgentBase):
                     f"Your message for {department} has been recorded. "
                     "They'll receive it when they open."
                 )
-                .add_action("set_meta_data", {
+                .update_global_data({
                     "voicemail_department": department,
                     "voicemail_message": message,
                     "voicemail_callback": callback_number,

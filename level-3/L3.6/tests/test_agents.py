@@ -80,9 +80,9 @@ class TestAgentInitialization:
 
     def test_gateway_agent_init(self):
         """Test gateway agent can be created."""
-        # Set required env vars
-        os.environ["AUTH_USER"] = "test"
-        os.environ["AUTH_PASSWORD"] = "test"
+        # Set required env vars (auto-detected by SDK)
+        os.environ["SWML_BASIC_AUTH_USER"] = "test"
+        os.environ["SWML_BASIC_AUTH_PASSWORD"] = "test"
 
         from agents.gateway_agent import GatewayAgent
         agent = GatewayAgent()
@@ -90,8 +90,8 @@ class TestAgentInitialization:
 
     def test_orders_agent_init(self):
         """Test orders agent can be created."""
-        os.environ["AUTH_USER"] = "test"
-        os.environ["AUTH_PASSWORD"] = "test"
+        os.environ["SWML_BASIC_AUTH_USER"] = "test"
+        os.environ["SWML_BASIC_AUTH_PASSWORD"] = "test"
 
         from agents.orders_agent import OrdersAgent
         agent = OrdersAgent()
@@ -99,8 +99,8 @@ class TestAgentInitialization:
 
     def test_support_agent_init(self):
         """Test support agent can be created."""
-        os.environ["AUTH_USER"] = "test"
-        os.environ["AUTH_PASSWORD"] = "test"
+        os.environ["SWML_BASIC_AUTH_USER"] = "test"
+        os.environ["SWML_BASIC_AUTH_PASSWORD"] = "test"
 
         from agents.support_agent import SupportAgent
         agent = SupportAgent()

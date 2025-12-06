@@ -88,12 +88,14 @@ capstone/
 ## Features Demonstrated
 
 ### Level 1 Concepts
+
 - AgentBase and class patterns
 - Prompt configuration
 - Voice/language settings
 - Basic SWAIG functions
 
 ### Level 2 Concepts
+
 - SwaigFunctionResult actions
 - DataMap integrations
 - Multi-agent architecture
@@ -102,6 +104,7 @@ capstone/
 - Transfer patterns
 
 ### Level 3 Concepts
+
 - Architecture design patterns
 - Security and compliance
 - Performance optimization

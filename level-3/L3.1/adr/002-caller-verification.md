@@ -41,21 +41,25 @@ We will implement a **Two-Factor Verification** approach:
 ## Alternatives Considered
 
 ### Option A: PIN-based Verification
+
 - Pre-assigned PIN for each patient
 - Pros: Simple, fast
 - Cons: PINs get forgotten, need distribution mechanism
 
 ### Option B: Knowledge-Based Authentication (KBA)
+
 - Multiple questions (address, provider name, etc.)
 - Pros: Multiple data points
 - Cons: Information often available publicly, slower
 
 ### Option C: DOB + Partial SSN (Selected)
+
 - Date of birth + last 4 digits of SSN
 - Pros: Universally known by patients, not fully public
 - Cons: SSN has sensitivity concerns
 
 ### Option D: Callback Verification
+
 - Hang up and call registered number
 - Pros: Very secure
 - Cons: Poor experience, doesn't work for new patients
@@ -79,17 +83,20 @@ DOB + Partial SSN was selected because:
 ## Consequences
 
 ### Positive
+
 - HIPAA-compliant verification
 - Familiar process for patients
 - Clear audit trail
 - Reasonable user experience
 
 ### Negative
+
 - SSN collection requires careful handling
 - Some patients uncomfortable with SSN
 - Need to handle edge cases (no SSN on file)
 
 ### Mitigations
+
 - Always pause recording for SSN
 - Offer alternative verification for edge cases
 - Clear disclosure of why SSN is needed

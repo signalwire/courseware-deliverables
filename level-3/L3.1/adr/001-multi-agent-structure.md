@@ -16,16 +16,19 @@ We will use a **Gateway Pattern** with specialized agents:
 ### Alternatives Considered
 
 #### Option A: Monolithic Agent
+
 - Single agent with all functions
 - Pros: Simple deployment, no routing complexity
 - Cons: Large prompt, hard to maintain, violates single responsibility
 
 #### Option B: Direct Routing
+
 - Separate phone numbers per department
 - Pros: Simple routing, clear separation
 - Cons: Poor caller experience, requires caller to know correct number
 
 #### Option C: Gateway Pattern (Selected)
+
 - Gateway handles routing, specialists handle domain logic
 - Pros: Clean separation, scalable, maintainable
 - Cons: Slightly more complex, requires transfer handling
@@ -43,17 +46,20 @@ The Gateway Pattern was selected because:
 ## Consequences
 
 ### Positive
+
 - Clear ownership and responsibility
 - Easier testing and debugging
 - Better performance with focused prompts
 - Simpler compliance auditing
 
 ### Negative
+
 - Transfer latency between agents
 - Need to manage shared state
 - More complex deployment
 
 ### Mitigations
+
 - Use post-process transfers to minimize latency
 - Implement shared state service
 - Use infrastructure-as-code for deployment

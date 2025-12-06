@@ -56,16 +56,19 @@ def get_balance(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
 ## Alternatives Considered
 
 ### Option A: Metadata Only
+
 - All state in SignalWire metadata
 - Pros: Simple, no external dependencies
 - Cons: Lost on disconnect, limited size
 
 ### Option B: External Database
+
 - All state in PostgreSQL/Redis
 - Pros: Persistent, queryable, unlimited size
 - Cons: Latency, complexity, cost
 
 ### Option C: Hybrid (Selected)
+
 - Metadata for call state, external for persistence
 - Pros: Fast for common case, persistent when needed
 - Cons: Two systems to manage
@@ -93,12 +96,14 @@ Hybrid approach selected because:
 ```
 
 ### Never Store in Metadata
+
 - Full SSN
 - Credit card numbers
 - Medical diagnoses
 - Full addresses
 
 ### External Cache (When Needed)
+
 - Language preferences
 - Previous interaction summary
 - Callback scheduling
@@ -106,17 +111,20 @@ Hybrid approach selected because:
 ## Consequences
 
 ### Positive
+
 - Fast access for common operations
 - No external dependencies for basic calls
 - Clear data lifecycle
 - HIPAA-friendly (PHI only in verified scope)
 
 ### Negative
+
 - State lost on disconnect (acceptable)
 - Need external system for persistence
 - Two mental models for state
 
 ### Mitigations
+
 - Document state categories clearly
 - Provide utility functions for common patterns
 - Default to metadata, escalate to external only when needed

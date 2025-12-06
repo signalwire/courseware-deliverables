@@ -6,6 +6,7 @@
 Download the installer from our website and run it. Windows users should right-click and select "Run as Administrator."
 
 ### What are the system requirements?
+
 - Windows 10 or later, macOS 10.15+, or Ubuntu 20.04+
 - 8GB RAM minimum, 16GB recommended
 - 500MB disk space
@@ -43,6 +44,7 @@ Click "Forgot Password" on the login screen and enter your email. You'll receive
 Yes, deactivate on the old computer (Settings > License > Deactivate), then activate on the new one.
 
 ### How many devices can I use?
+
 - Personal license: 2 devices
 - Professional license: 5 devices
 - Enterprise license: Unlimited

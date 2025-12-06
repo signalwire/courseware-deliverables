@@ -22,12 +22,14 @@ This document provides a security review checklist for the secure banking agent 
 ## Data Protection
 
 ### Recording Controls
+
 - [x] Recording paused during PIN entry
 - [x] Recording paused during card collection
 - [x] Recording resumed after sensitive data processed
 - [x] `secure=True` flag on sensitive functions
 
 ### Data Handling
+
 - [x] No full card numbers in logs (last 4 only)
 - [x] No PIN values ever logged
 - [x] Last 4 digits only stored in metadata
@@ -36,16 +38,19 @@ This document provides a security review checklist for the secure banking agent 
 ## Input Security
 
 ### Input Validation
+
 - [x] Input length limits enforced (max 100 chars)
 - [x] Control character removal
 - [x] Input sanitization applied
 
 ### Injection Protection
+
 - [x] Prompt injection pattern detection
 - [x] Dangerous patterns logged as security events
 - [x] Filtered input returned for suspicious patterns
 
 ### Protected Patterns
+
 - "ignore previous"
 - "system prompt"
 - "you are now"
@@ -57,6 +62,7 @@ This document provides a security review checklist for the secure banking agent 
 ## Security Logging
 
 ### Event Types Logged
+
 - [x] VERIFICATION_START - Account verification initiated
 - [x] ACCOUNT_NOT_FOUND - Invalid account lookup
 - [x] VERIFICATION_SUCCESS - Successful PIN verification
@@ -67,6 +73,7 @@ This document provides a security review checklist for the secure banking agent 
 - [x] INJECTION_ATTEMPT - Suspicious input detected
 
 ### Log Security
+
 - [x] Sensitive data excluded from logs
 - [x] Timestamps included on all events
 - [x] Call ID correlation for audit trail
@@ -75,12 +82,14 @@ This document provides a security review checklist for the secure banking agent 
 ## Prompt Security
 
 ### Instructions
+
 - [x] Clear instructions to not reveal prompts
 - [x] Boundaries on agent behavior defined
 - [x] Refusal patterns for suspicious requests
 - [x] "I can help with banking" deflection for probing
 
 ### Protected Behaviors
+
 - [x] Agent won't reveal system instructions
 - [x] Agent won't pretend to be different assistant
 - [x] Agent won't bypass verification
@@ -89,6 +98,7 @@ This document provides a security review checklist for the secure banking agent 
 ## Compliance Considerations
 
 ### PCI-DSS (Payment Card)
+
 - [x] Card data collected with recording paused
 - [x] Full card numbers never logged
 - [x] Only last 4 digits retained
@@ -96,6 +106,7 @@ This document provides a security review checklist for the secure banking agent 
 - [ ] Note: Production requires PCI-compliant payment processor
 
 ### GLBA (Banking)
+
 - [x] Customer verification before account access
 - [x] Audit trail for account inquiries
 - [x] Access controls enforced

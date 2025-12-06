@@ -91,17 +91,20 @@ This document describes the architecture for the Enterprise Contact Center capst
 ## State Management
 
 ### Call Metadata (Per-Call)
+
 - Verification status
 - Customer ID
 - Current context
 - Ticket IDs
 
 ### Global Data (Shared)
+
 - Business hours
 - Company info
 - Department routing
 
 ### External Storage (When Needed)
+
 - Customer preferences
 - Session persistence
 - Cross-call correlation
@@ -114,6 +117,7 @@ This document describes the architecture for the Enterprise Contact Center capst
 3. **Function Security**: `secure=True` for sensitive ops
 
 ### Data Protection
+
 - Recording pause for sensitive input
 - No PII in logs
 - Last-4-digits only for card/SSN
@@ -121,17 +125,20 @@ This document describes the architecture for the Enterprise Contact Center capst
 ## Monitoring Strategy
 
 ### Metrics
+
 - Call volume by agent
 - Function latency percentiles
 - Error rates
 - Business KPIs (tickets, transfers)
 
 ### Logging
+
 - Structured JSON format
 - Call ID correlation
 - Security event separation
 
 ### Alerting
+
 - Error rate > 5%
 - P95 latency > 2s
 - No activity > 15 min

@@ -7,6 +7,7 @@ The main dashboard shows your recent projects and activity. Click any project to
 Create new projects with File > New Project. Projects auto-save every 5 minutes.
 
 ### Project Types
+
 - **Standard Project**: Basic project with all features
 - **Template Project**: Start from pre-built templates
 - **Collaborative Project**: Multi-user editing
@@ -26,6 +27,7 @@ Share projects with team members:
 4. Click Send Invitation
 
 ### Permission Levels
+
 - **View**: Can see project but not edit
 - **Comment**: Can view and add comments
 - **Edit**: Full editing access

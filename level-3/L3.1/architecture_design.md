@@ -45,6 +45,7 @@ This document describes the architecture for a healthcare contact center system 
 ## Component Descriptions
 
 ### Gateway Agent
+
 - **Purpose**: Entry point for all calls, handles routing and initial verification
 - **Responsibilities**:
   - Caller identification via phone number or DOB
@@ -53,6 +54,7 @@ This document describes the architecture for a healthcare contact center system 
   - Handle overflow/after-hours
 
 ### Appointments Agent
+
 - **Purpose**: Manage patient appointments
 - **Functions**:
   - `check_availability`: View open slots
@@ -61,6 +63,7 @@ This document describes the architecture for a healthcare contact center system 
   - `cancel_appointment`: Cancel with confirmation
 
 ### Billing Agent
+
 - **Purpose**: Handle financial inquiries and payments
 - **Functions**:
   - `get_balance`: Check account balance
@@ -69,6 +72,7 @@ This document describes the architecture for a healthcare contact center system 
   - `payment_plan`: Set up payment arrangements
 
 ### Medical Agent
+
 - **Purpose**: Handle medical inquiries (limited scope)
 - **Functions**:
   - `request_refill`: Prescription refill requests
@@ -83,6 +87,7 @@ This document describes the architecture for a healthcare contact center system 
 3. **Session Tokens**: Verification state persisted in metadata
 
 ### HIPAA Compliance
+
 - Recording paused during sensitive data collection
 - PHI never logged in plain text
 - Audit trail for all PHI access
@@ -98,12 +103,14 @@ Caller → Gateway (TLS) → Verification → [Verified State] → Specialist Ag
 ## State Management Strategy
 
 ### Global Data (Shared Configuration)
+
 - Business hours
 - Department phone numbers
 - Compliance messages
 - Holiday schedule
 
 ### Call Metadata (Per-Call State)
+
 - Verification status
 - Patient ID (verified)
 - Call reason
@@ -113,11 +120,13 @@ Caller → Gateway (TLS) → Verification → [Verified State] → Specialist Ag
 ## Scalability Considerations
 
 ### Horizontal Scaling
+
 - Stateless agents behind load balancer
 - External state store (Redis) for session data
 - Multiple agent instances per specialty
 
 ### Performance Targets
+
 - Cold start: < 2 seconds
 - Function execution: < 500ms p95
 - Transfer latency: < 100ms
@@ -130,6 +139,7 @@ Caller → Gateway (TLS) → Verification → [Verified State] → Specialist Ag
 3. API timeout → Cached response + escalation
 
 ### Recovery Procedures
+
 - Automatic retry with exponential backoff
 - Circuit breaker for external services
 - Fallback prompts for system issues

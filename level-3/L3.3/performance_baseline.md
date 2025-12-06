@@ -43,31 +43,37 @@
 ## Optimizations Applied
 
 ### 1. Concise Prompts
+
 - **Before**: ~150 words of verbose instructions
 - **After**: ~30 words of focused guidance
 - **Impact**: Faster prompt processing, clearer agent behavior
 
 ### 2. Parallel Warehouse Queries
+
 - **Before**: Sequential calls (1s + 1s + 1s = 3s)
 - **After**: Parallel calls (max 0.4s total)
 - **Impact**: 87% reduction in inventory check time
 
 ### 3. LRU Caching
+
 - **Before**: Every zone/rate lookup hits "database"
 - **After**: First call cached, subsequent calls instant
 - **Impact**: Near-instant for repeated zip codes
 
 ### 4. Timeout Protection
+
 - **Before**: 30-second timeout (could block call)
 - **After**: 2-second timeout with graceful fallback
 - **Impact**: Predictable response time, better UX
 
 ### 5. Filler Phrases
+
 - **Before**: Silent while processing
 - **After**: Natural filler phrases during waits
 - **Impact**: User engagement maintained
 
 ### 6. Speech Timing Optimization
+
 - **Before**: Default settings
 - **After**: Tuned end_of_speech_timeout, barge_in enabled
 - **Impact**: More responsive conversation flow

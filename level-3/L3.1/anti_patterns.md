@@ -22,6 +22,7 @@ self.prompt_add_section(
 ```
 
 ### Issues
+
 - Verbose, unfocused instructions
 - Higher latency and cost
 - Agent confusion about priorities

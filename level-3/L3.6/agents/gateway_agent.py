@@ -75,7 +75,8 @@ class GatewayAgent(AgentBase):
 
     def _setup_functions(self):
         @self.tool(description="Identify caller by phone")
-        def identify_caller(raw_data: dict) -> SwaigFunctionResult:
+        def identify_caller(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
             caller_id = raw_data.get("caller_id_number", "")
             call_id = raw_data.get("call_id", "unknown")
 
@@ -115,13 +116,15 @@ class GatewayAgent(AgentBase):
             },
             secure=True
         )
-        def verify_pin(pin: str, raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
+        def verify_pin(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            pin = args.get("pin", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             call_id = raw_data.get("call_id", "unknown")
 
-            customer_id = meta.get("pending_customer")
-            expected_hash = meta.get("pending_pin_hash")
-            attempts = meta.get("pin_attempts", 0)
+            customer_id = global_data.get("pending_customer")
+            expected_hash = global_data.get("pending_pin_hash")
+            attempts = global_data.get("pin_attempts", 0)
 
             if not customer_id:
                 return SwaigFunctionResult("Please identify yourself first.")
@@ -134,14 +137,14 @@ class GatewayAgent(AgentBase):
 
                 return (
                     SwaigFunctionResult(
-                        f"Verified! Welcome {meta['pending_name']}. "
+                        f"Verified! Welcome {global_data['pending_name']}. "
                         "How can I help? Orders or technical support?"
                     )
                     .record_call(control_id="main", stereo=True, format="mp3")
                     .update_global_data({
                         "verified": True,
                         "customer_id": customer_id,
-                        "customer_name": meta["pending_name"]
+                        "customer_name": global_data["pending_name"]
                     })
                 )
 
@@ -159,9 +162,10 @@ class GatewayAgent(AgentBase):
             )
 
         @self.tool(description="Route to orders department")
-        def route_orders(raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            if not meta.get("verified"):
+        def route_orders(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            if not global_data.get("verified"):
                 return SwaigFunctionResult("Please verify first.")
 
             record_transfer("gateway", "orders")
@@ -171,9 +175,10 @@ class GatewayAgent(AgentBase):
             )
 
         @self.tool(description="Route to support department")
-        def route_support(raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            if not meta.get("verified"):
+        def route_support(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            if not global_data.get("verified"):
                 return SwaigFunctionResult("Please verify first.")
 
             record_transfer("gateway", "support")

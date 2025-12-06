@@ -350,10 +350,9 @@ Available SWAIG functions:
 ```
 
 **Manual Verification:**
-1. ✅ Uses `set_global_data()` for shared state
-2. ✅ Uses `set_meta_data` action for call-specific state
-3. ✅ Functions access `raw_data.get("meta_data", {})`
-4. ✅ State persists across function calls
+1. ✅ Uses `update_global_data()` for shared state
+2. ✅ Functions access `raw_data.get("global_data", {})`
+3. ✅ State persists across function calls
 
 ---
 

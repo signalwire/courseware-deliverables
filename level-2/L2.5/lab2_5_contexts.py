@@ -121,8 +121,8 @@ class PizzaAgent(AgentBase):
             pizza_type = args.get("pizza_type", "")
             size = args.get("size", "medium")
             raw_data = raw_data or {}
-            meta = raw_data.get("meta_data", {})
-            items = meta.get("items", [])
+            global_data = raw_data.get("global_data", {})
+            items = global_data.get("items", [])
 
             base_price = self.MENU.get(pizza_type, 0)
             size_upcharge = self.SIZES.get(size, 0)
@@ -145,8 +145,8 @@ class PizzaAgent(AgentBase):
         @self.tool(description="Remove the last item from the order")
         def remove_last_item(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             raw_data = raw_data or {}
-            meta = raw_data.get("meta_data", {})
-            items = meta.get("items", [])
+            global_data = raw_data.get("global_data", {})
+            items = global_data.get("items", [])
 
             if not items:
                 return SwaigFunctionResult("Your cart is empty.")
@@ -163,8 +163,8 @@ class PizzaAgent(AgentBase):
         @self.tool(description="Finish ordering and proceed to checkout")
         def finish_order(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             raw_data = raw_data or {}
-            meta = raw_data.get("meta_data", {})
-            items = meta.get("items", [])
+            global_data = raw_data.get("global_data", {})
+            items = global_data.get("items", [])
 
             if not items:
                 return SwaigFunctionResult(
@@ -188,9 +188,9 @@ class PizzaAgent(AgentBase):
         @self.tool(description="Confirm and place the order")
         def confirm_order(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             raw_data = raw_data or {}
-            meta = raw_data.get("meta_data", {})
-            total = meta.get("total", 0)
-            items = meta.get("items", [])
+            global_data = raw_data.get("global_data", {})
+            total = global_data.get("total", 0)
+            items = global_data.get("items", [])
 
             order_summary = ", ".join(
                 f"{item['size']} {item['type']}" for item in items

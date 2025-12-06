@@ -83,9 +83,11 @@ class OrdersAgent(AgentBase):
             },
             fillers=["Looking up your order..."]
         )
-        def get_order_status(order_id: str, raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            customer_id = meta.get("customer_id")
+        def get_order_status(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            order_id = args.get("order_id", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            customer_id = global_data.get("customer_id")
 
             order = self.ORDERS.get(order_id)
 
@@ -124,7 +126,8 @@ class OrdersAgent(AgentBase):
                 "required": ["order_id"]
             }
         )
-        def get_tracking(order_id: str) -> SwaigFunctionResult:
+        def get_tracking(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            order_id = args.get("order_id", "")
             order = self.ORDERS.get(order_id)
 
             if not order:
@@ -151,11 +154,9 @@ class OrdersAgent(AgentBase):
                 "required": ["order_id", "reason"]
             }
         )
-        def initiate_return(
-            order_id: str,
-            reason: str,
-            raw_data: dict
-        ) -> SwaigFunctionResult:
+        def initiate_return(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            order_id = args.get("order_id", "")
+            reason = args.get("reason", "")
             order = self.ORDERS.get(order_id)
 
             if not order:
@@ -188,7 +189,8 @@ class OrdersAgent(AgentBase):
                 "required": ["order_id"]
             }
         )
-        def cancel_order(order_id: str) -> SwaigFunctionResult:
+        def cancel_order(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            order_id = args.get("order_id", "")
             order = self.ORDERS.get(order_id)
 
             if not order:
@@ -206,9 +208,10 @@ class OrdersAgent(AgentBase):
             )
 
         @self.tool(description="List customer orders")
-        def list_orders(raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            customer_id = meta.get("customer_id")
+        def list_orders(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            customer_id = global_data.get("customer_id")
 
             if not customer_id:
                 return SwaigFunctionResult(

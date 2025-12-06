@@ -95,7 +95,9 @@ class SupportAgent(AgentBase):
         """Define support functions."""
 
         @self.tool(description="Get installation help")
-        def installation_help() -> SwaigFunctionResult:
+        def installation_help(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             return SwaigFunctionResult(
                 "For installation: Download from our website and run the installer. "
                 "Windows users should run as Administrator. "
@@ -118,8 +120,11 @@ class SupportAgent(AgentBase):
             },
             fillers=["Let me search our knowledge base..."]
         )
-        def troubleshoot(issue: str) -> SwaigFunctionResult:
+        def troubleshoot(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Troubleshoot common issues."""
+            issue = args.get("issue", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             issue_lower = issue.lower()
 
             # Common issue patterns
@@ -185,10 +190,11 @@ class SupportAgent(AgentBase):
                 "required": ["description"]
             }
         )
-        def create_ticket(
-            description: str,
-            priority: str = "medium"
-        ) -> SwaigFunctionResult:
+        def create_ticket(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            description = args.get("description", "")
+            priority = args.get("priority", "medium")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             ticket_id = f"TKT-{datetime.now().strftime('%Y%m%d%H%M%S')}"
 
             return (
@@ -223,11 +229,12 @@ class SupportAgent(AgentBase):
                 "required": ["question", "feedback"]
             }
         )
-        def report_feedback(
-            question: str,
-            feedback: str
-        ) -> SwaigFunctionResult:
+        def report_feedback(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Log feedback for knowledge base improvement."""
+            question = args.get("question", "")
+            feedback = args.get("feedback", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             return (
                 SwaigFunctionResult(
                     "Thank you for the feedback. I've logged this for our team to review. "
@@ -242,10 +249,11 @@ class SupportAgent(AgentBase):
             )
 
         @self.tool(description="Escalate to human support")
-        def escalate_to_human(raw_data: dict) -> SwaigFunctionResult:
+        def escalate_to_human(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Transfer to human support agent."""
-            meta = raw_data.get("meta_data", {})
-            ticket_id = meta.get("ticket_id")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            ticket_id = global_data.get("ticket_id")
 
             context = f"Ticket {ticket_id}" if ticket_id else "New inquiry"
 

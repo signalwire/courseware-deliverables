@@ -69,7 +69,8 @@ class SupportAgent(AgentBase):
             },
             fillers=["Let me look into that..."]
         )
-        def troubleshoot(issue: str) -> SwaigFunctionResult:
+        def troubleshoot(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            issue = args.get("issue", "")
             issue_lower = issue.lower()
 
             # Pattern matching for common issues
@@ -121,13 +122,12 @@ class SupportAgent(AgentBase):
                 "required": ["issue"]
             }
         )
-        def create_ticket(
-            issue: str,
-            priority: str = "medium",
-            raw_data: dict = None
-        ) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {}) if raw_data else {}
-            customer_name = meta.get("customer_name", "Customer")
+        def create_ticket(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            issue = args.get("issue", "")
+            priority = args.get("priority", "medium")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            customer_name = global_data.get("customer_name", "Customer")
 
             ticket_id = f"TKT-{datetime.now().strftime('%Y%m%d%H%M%S')}"
 
@@ -165,16 +165,18 @@ class SupportAgent(AgentBase):
                 "required": ["note"]
             }
         )
-        def add_ticket_note(note: str, raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            ticket_id = meta.get("ticket_id")
+        def add_ticket_note(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            note = args.get("note", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            ticket_id = global_data.get("ticket_id")
 
             if not ticket_id:
                 return SwaigFunctionResult(
                     "No active ticket. Want me to create one?"
                 )
 
-            notes = meta.get("ticket_notes", [])
+            notes = global_data.get("ticket_notes", [])
             notes.append({
                 "time": datetime.now().isoformat(),
                 "content": note
@@ -186,9 +188,10 @@ class SupportAgent(AgentBase):
             )
 
         @self.tool(description="Escalate to specialist")
-        def escalate(raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            ticket_id = meta.get("ticket_id")
+        def escalate(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            ticket_id = global_data.get("ticket_id")
 
             return (
                 SwaigFunctionResult(
@@ -203,7 +206,7 @@ class SupportAgent(AgentBase):
             )
 
         @self.tool(description="Get system status")
-        def system_status() -> SwaigFunctionResult:
+        def system_status(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return SwaigFunctionResult(
                 "All systems operational. No known outages. "
                 "If you're having issues, let's troubleshoot."

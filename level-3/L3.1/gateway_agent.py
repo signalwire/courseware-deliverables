@@ -111,8 +111,9 @@ class HealthcareGatewayAgent(AgentBase):
         """Define gateway functions."""
 
         @self.tool(description="Identify patient by phone number")
-        def identify_by_phone(raw_data: dict) -> SwaigFunctionResult:
+        def identify_by_phone(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Attempt to identify patient by caller ID."""
+            raw_data = raw_data or {}
             caller_id = raw_data.get("caller_id_number", "")
             call_id = raw_data.get("call_id", "unknown")
 
@@ -156,12 +157,14 @@ class HealthcareGatewayAgent(AgentBase):
                 "required": ["dob"]
             }
         )
-        def verify_dob(dob: str, raw_data: dict) -> SwaigFunctionResult:
+        def verify_dob(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Verify date of birth for identified patient."""
-            meta = raw_data.get("meta_data", {})
+            dob = args.get("dob", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             call_id = raw_data.get("call_id", "unknown")
-            expected_dob = meta.get("pending_dob")
-            patient_id = meta.get("pending_patient_id")
+            expected_dob = global_data.get("pending_dob")
+            patient_id = global_data.get("pending_patient_id")
 
             if not patient_id:
                 return SwaigFunctionResult(
@@ -187,7 +190,7 @@ class HealthcareGatewayAgent(AgentBase):
                     .update_global_data({"dob_verified": True})
                 )
 
-            attempts = meta.get("verification_attempts", 0) + 1
+            attempts = global_data.get("verification_attempts", 0) + 1
             if attempts >= self.MAX_VERIFICATION_ATTEMPTS:
                 self._log_security_event("VERIFICATION_LOCKED", {
                     "call_id": call_id,
@@ -223,14 +226,16 @@ class HealthcareGatewayAgent(AgentBase):
             },
             secure=True
         )
-        def verify_ssn(ssn_last4: str, raw_data: dict) -> SwaigFunctionResult:
+        def verify_ssn(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Verify SSN for final authentication."""
-            meta = raw_data.get("meta_data", {})
+            ssn_last4 = args.get("ssn_last4", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             call_id = raw_data.get("call_id", "unknown")
-            patient_id = meta.get("pending_patient_id")
-            patient_name = meta.get("pending_patient_name")
+            patient_id = global_data.get("pending_patient_id")
+            patient_name = global_data.get("pending_patient_name")
 
-            if not meta.get("dob_verified"):
+            if not global_data.get("dob_verified"):
                 return SwaigFunctionResult(
                     "Please verify your date of birth first."
                 )
@@ -256,7 +261,7 @@ class HealthcareGatewayAgent(AgentBase):
                     })
                 )
 
-            attempts = meta.get("verification_attempts", 0) + 1
+            attempts = global_data.get("verification_attempts", 0) + 1
             self._log_security_event("SSN_VERIFICATION_FAILED", {
                 "call_id": call_id,
                 "attempts": attempts
@@ -279,10 +284,11 @@ class HealthcareGatewayAgent(AgentBase):
             )
 
         @self.tool(description="Route to appointments department")
-        def route_appointments(raw_data: dict) -> SwaigFunctionResult:
+        def route_appointments(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Transfer to appointments specialist."""
-            meta = raw_data.get("meta_data", {})
-            if not meta.get("verified"):
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            if not global_data.get("verified"):
                 return SwaigFunctionResult(
                     "I need to verify your identity first."
                 )
@@ -293,10 +299,11 @@ class HealthcareGatewayAgent(AgentBase):
             )
 
         @self.tool(description="Route to billing department")
-        def route_billing(raw_data: dict) -> SwaigFunctionResult:
+        def route_billing(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Transfer to billing specialist."""
-            meta = raw_data.get("meta_data", {})
-            if not meta.get("verified"):
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            if not global_data.get("verified"):
                 return SwaigFunctionResult(
                     "I need to verify your identity first."
                 )
@@ -307,10 +314,11 @@ class HealthcareGatewayAgent(AgentBase):
             )
 
         @self.tool(description="Route to medical team")
-        def route_medical(raw_data: dict) -> SwaigFunctionResult:
+        def route_medical(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Transfer to medical support."""
-            meta = raw_data.get("meta_data", {})
-            if not meta.get("verified"):
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            if not global_data.get("verified"):
                 return SwaigFunctionResult(
                     "I need to verify your identity first."
                 )

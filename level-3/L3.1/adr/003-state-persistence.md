@@ -36,20 +36,21 @@ self.set_global_data({
     "business_hours": "8 AM - 6 PM"
 })
 
-# Metadata - set per function call
+# Global data - set per function call (persists for call duration)
 return (
     SwaigFunctionResult("Verified!")
-    .add_action("set_meta_data", {
+    .update_global_data({
         "verified": True,
         "patient_id": "P12345"
     })
 )
 
-# Reading metadata
-def get_balance(raw_data: dict):
-    meta = raw_data.get("meta_data", {})
-    if not meta.get("verified"):
-        return "Please verify first"
+# Reading global data
+def get_balance(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+    raw_data = raw_data or {}
+    global_data = raw_data.get("global_data", {})
+    if not global_data.get("verified"):
+        return SwaigFunctionResult("Please verify first")
 ```
 
 ## Alternatives Considered
@@ -123,7 +124,7 @@ Hybrid approach selected because:
 ## Implementation Notes
 
 1. Always check verification before accessing patient data
-2. Use set_meta_data action for atomic updates
+2. Use update_global_data() for atomic updates via SwaigFunctionResult
 3. Include call_id in all state for correlation
 4. Log state changes for audit trail (no PHI values)
 

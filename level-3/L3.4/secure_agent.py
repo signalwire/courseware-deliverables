@@ -154,10 +154,9 @@ class SecureBankingAgent(AgentBase):
                 "required": ["account_number"]
             }
         )
-        def start_verification(
-            account_number: str,
-            raw_data: dict
-        ) -> SwaigFunctionResult:
+        def start_verification(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            account_number = args.get("account_number", "")
+            raw_data = raw_data or {}
             call_id = raw_data.get("call_id", "unknown")
             account_number = self._sanitize_input(account_number, 20)
 
@@ -201,11 +200,13 @@ class SecureBankingAgent(AgentBase):
             },
             secure=True
         )
-        def verify_pin(pin: str, raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
+        def verify_pin(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            pin = args.get("pin", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             call_id = raw_data.get("call_id", "unknown")
-            account_id = meta.get("pending_account")
-            attempts = meta.get("pin_attempts", 0)
+            account_id = global_data.get("pending_account")
+            attempts = global_data.get("pin_attempts", 0)
 
             if not account_id:
                 return SwaigFunctionResult(
@@ -277,11 +278,12 @@ class SecureBankingAgent(AgentBase):
                     )
 
         @self.tool(description="Get account balance")
-        def get_balance(raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
+        def get_balance(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             call_id = raw_data.get("call_id", "unknown")
 
-            if not meta.get("verified"):
+            if not global_data.get("verified"):
                 self._log_security_event("UNAUTHORIZED_ACCESS_ATTEMPT", {
                     "call_id": call_id,
                     "function": "get_balance"
@@ -292,7 +294,7 @@ class SecureBankingAgent(AgentBase):
 
             self._log_security_event("BALANCE_INQUIRY", {
                 "call_id": call_id,
-                "account": meta.get("account_id", "")[-4:]
+                "account": global_data.get("account_id", "")[-4:]
             })
 
             # Simulated balance
@@ -314,13 +316,12 @@ class SecureBankingAgent(AgentBase):
                 "required": ["amount"]
             }
         )
-        def initiate_payment(
-            amount: float,
-            raw_data: dict
-        ) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
+        def initiate_payment(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            amount = args.get("amount", 0)
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
 
-            if not meta.get("verified"):
+            if not global_data.get("verified"):
                 return SwaigFunctionResult("Please verify your identity first.")
 
             return (
@@ -348,16 +349,15 @@ class SecureBankingAgent(AgentBase):
             },
             secure=True
         )
-        def process_card_payment(
-            card_number: str,
-            expiry: str,
-            cvv: str,
-            raw_data: dict
-        ) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
+        def process_card_payment(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            card_number = args.get("card_number", "")
+            expiry = args.get("expiry", "")
+            cvv = args.get("cvv", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
             call_id = raw_data.get("call_id", "unknown")
 
-            if not meta.get("payment_in_progress"):
+            if not global_data.get("payment_in_progress"):
                 return SwaigFunctionResult("No payment in progress.")
 
             # NEVER log full card number!
@@ -373,10 +373,10 @@ class SecureBankingAgent(AgentBase):
             self._log_security_event("PAYMENT_PROCESSED", {
                 "call_id": call_id,
                 "card_last_four": last_four,
-                "amount": meta.get("payment_amount")
+                "amount": global_data.get("payment_amount")
             })
 
-            amount = meta.get("payment_amount", 0)
+            amount = global_data.get("payment_amount", 0)
 
             return (
                 SwaigFunctionResult(

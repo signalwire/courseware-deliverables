@@ -135,16 +135,18 @@ def get_medical_records(patient_id: str):
 ### Correction
 ```python
 # GOOD: Check verification first
-def get_medical_records(patient_id: str, raw_data: dict):
-    meta = raw_data.get("meta_data", {})
+def get_medical_records(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+    patient_id = args.get("patient_id", "")
+    raw_data = raw_data or {}
+    global_data = raw_data.get("global_data", {})
 
-    if not meta.get("verified"):
+    if not global_data.get("verified"):
         return SwaigFunctionResult(
             "I need to verify your identity first. "
             "What is your date of birth?"
         )
 
-    if meta.get("verified_patient_id") != patient_id:
+    if global_data.get("verified_patient_id") != patient_id:
         return SwaigFunctionResult(
             "I can only access records for the verified patient."
         )

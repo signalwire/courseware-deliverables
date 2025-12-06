@@ -74,7 +74,8 @@ class ServiceAgent(AgentBase):
                 "required": ["phone"]
             }
         )
-        def identify_customer(phone: str) -> SwaigFunctionResult:
+        def identify_customer(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            phone = args.get("phone", "")
             customer = self.CUSTOMERS.get(phone)
 
             if customer:
@@ -99,7 +100,7 @@ class ServiceAgent(AgentBase):
             )
 
         @self.tool(description="Get company information")
-        def get_company_info() -> SwaigFunctionResult:
+        def get_company_info(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             global_data = self.get_global_data()
             return SwaigFunctionResult(
                 f"You've reached {global_data['company_name']}. "
@@ -120,10 +121,12 @@ class ServiceAgent(AgentBase):
                 "required": ["issue"]
             }
         )
-        def create_ticket(issue: str, raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            customer_id = meta.get("customer_id", "UNKNOWN")
-            customer_name = meta.get("customer_name", "Customer")
+        def create_ticket(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            issue = args.get("issue", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            customer_id = global_data.get("customer_id", "UNKNOWN")
+            customer_name = global_data.get("customer_name", "Customer")
 
             # Generate ticket ID
             ticket_id = f"TKT-{datetime.now().strftime('%Y%m%d%H%M%S')}"
@@ -154,10 +157,12 @@ class ServiceAgent(AgentBase):
                 "required": ["note"]
             }
         )
-        def add_ticket_note(note: str, raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            ticket_id = meta.get("ticket_id")
-            notes = meta.get("ticket_notes", [])
+        def add_ticket_note(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            note = args.get("note", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            ticket_id = global_data.get("ticket_id")
+            notes = global_data.get("ticket_notes", [])
 
             if not ticket_id:
                 return SwaigFunctionResult(
@@ -178,12 +183,13 @@ class ServiceAgent(AgentBase):
             )
 
         @self.tool(description="Get ticket summary")
-        def get_ticket_summary(raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            ticket_id = meta.get("ticket_id")
-            issue = meta.get("ticket_issue", "No issue recorded")
-            notes = meta.get("ticket_notes", [])
-            customer_name = meta.get("customer_name", "Customer")
+        def get_ticket_summary(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            ticket_id = global_data.get("ticket_id")
+            issue = global_data.get("ticket_issue", "No issue recorded")
+            notes = global_data.get("ticket_notes", [])
+            customer_name = global_data.get("customer_name", "Customer")
 
             if not ticket_id:
                 return SwaigFunctionResult("No active ticket.")
@@ -203,9 +209,11 @@ class ServiceAgent(AgentBase):
                 "required": ["reason"]
             }
         )
-        def escalate_ticket(reason: str, raw_data: dict) -> SwaigFunctionResult:
-            meta = raw_data.get("meta_data", {})
-            ticket_id = meta.get("ticket_id")
+        def escalate_ticket(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            reason = args.get("reason", "")
+            raw_data = raw_data or {}
+            global_data = raw_data.get("global_data", {})
+            ticket_id = global_data.get("ticket_id")
 
             if not ticket_id:
                 return SwaigFunctionResult(

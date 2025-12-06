@@ -62,7 +62,7 @@ This document describes the architecture for the Enterprise Contact Center capst
 
 ## Data Flow
 
-```
+```diagram
                     ┌──────────────┐
                     │   Caller     │
                     └──────┬───────┘

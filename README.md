@@ -71,7 +71,7 @@ swaig-test <path-to-agent.py> --agent-class <ClassName>
 
 A successful test shows:
 
-```
+```text
 Available SWAIG functions:
   function_name - Description (LOCAL webhook)
     Parameters:
@@ -108,7 +108,7 @@ swaig-test level-1/L1.2/hello_class_agent.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   No SWAIG functions registered
 ```
@@ -139,7 +139,7 @@ swaig-test level-1/L1.4/live_agent.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   No SWAIG functions registered
 ```
@@ -165,7 +165,7 @@ swaig-test level-1/L1.7/order_agent.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   get_order_status - Look up an order by order number (LOCAL webhook)
     Parameters: None
@@ -210,7 +210,7 @@ swaig-test level-2/L2.1/lab2_1_actions.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   confirm_appointment - Confirm an appointment (LOCAL webhook)
   reschedule_appointment - Reschedule appointment (LOCAL webhook)
@@ -237,7 +237,7 @@ swaig-test level-2/L2.2/lab2_2_datamap.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   get_user - Look up user information by ID
     Parameters:
@@ -276,7 +276,7 @@ swaig-test level-2/L2.3/lab2_3_skills.py --agent-class SkillsAgent
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   get_current_time - Get the current time... (LOCAL webhook)
   get_current_date - Get the current date (LOCAL webhook)
@@ -307,7 +307,7 @@ swaig-test level-2/L2.4/lab2_4_agent.py --agent-class WeatherAgent
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   get_weather - Get current weather for a city (LOCAL webhook)
     Parameters:
@@ -343,7 +343,7 @@ swaig-test level-2/L2.5/lab2_5_contexts.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   get_menu - Get the pizza menu (LOCAL webhook)
   start_order - Start a new pizza order (LOCAL webhook)
@@ -377,7 +377,7 @@ swaig-test level-2/L2.6/lab2_6_state.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   identify_customer - Identify customer by phone number (LOCAL webhook)
   get_account_summary - Get account summary (LOCAL webhook)
@@ -404,7 +404,7 @@ swaig-test level-2/L2.7/lab2_7_recording.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   handle_consent - Get recording consent from caller (LOCAL webhook)
   start_payment_collection - Prepare to collect payment card (LOCAL webhook)
@@ -434,7 +434,7 @@ swaig-test level-2/L2.8/lab2_8_transfer.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   list_departments - List all available departments (LOCAL webhook)
   check_availability - Check if a department is currently available (LOCAL webhook)
@@ -490,7 +490,7 @@ swaig-test level-2/L2.10/agent.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   get_status - Get system status (LOCAL webhook)
   get_time - Get current time (LOCAL webhook)
@@ -530,7 +530,7 @@ swaig-test level-2/L2.11/handler.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   get_status - Get service status (LOCAL webhook)
   get_deployment_info - Get deployment info (LOCAL webhook)
@@ -563,7 +563,7 @@ swaig-test level-3/L3.1/gateway_agent.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   identify_by_phone - Identify patient by phone number (LOCAL webhook)
   verify_dob - Verify date of birth (LOCAL webhook)
@@ -598,7 +598,7 @@ swaig-test level-3/L3.2/support_agent.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   check_license - Check customer license status by license key
   check_version - Check if a software version is current
@@ -655,7 +655,7 @@ swaig-test level-3/L3.4/secure_agent.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   start_verification - Start account verification (LOCAL webhook)
   verify_pin - Verify PIN (LOCAL webhook)
@@ -692,7 +692,7 @@ swaig-test level-3/L3.5/observable_agent.py
 
 **Expected Output:**
 
-```
+```text
 Available SWAIG functions:
   get_order_status - Look up order status (LOCAL webhook)
   create_ticket - Create a support ticket (LOCAL webhook)
@@ -714,7 +714,7 @@ Available SWAIG functions:
 
 ### Project Structure
 
-```
+```diagram
 level-3/L3.6/
 ├── agents/
 │   ├── gateway_agent.py
@@ -746,7 +746,7 @@ swaig-test level-3/L3.6/agents/support_agent.py
 
 **Gateway Agent Expected:**
 
-```
+```text
 Available SWAIG functions:
   identify_caller - Identify caller by phone (LOCAL webhook)
   verify_pin - Verify PIN (LOCAL webhook)
@@ -756,7 +756,7 @@ Available SWAIG functions:
 
 **Orders Agent Expected:**
 
-```
+```text
 Available SWAIG functions:
   get_order_status - Get order status (LOCAL webhook)
   get_tracking - Get tracking information (LOCAL webhook)
@@ -767,7 +767,7 @@ Available SWAIG functions:
 
 **Support Agent Expected:**
 
-```
+```text
 Available SWAIG functions:
   troubleshoot - Troubleshoot an issue (LOCAL webhook)
   create_ticket - Create support ticket (LOCAL webhook)
@@ -785,7 +785,7 @@ pytest tests/test_agents.py -v
 
 **Expected Results:**
 
-```
+```text
 tests/test_agents.py::TestAuthUtilities::test_hash_pin PASSED
 tests/test_agents.py::TestAuthUtilities::test_verify_customer PASSED
 tests/test_agents.py::TestAuthUtilities::test_mask_account PASSED

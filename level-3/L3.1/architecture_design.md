@@ -6,7 +6,7 @@ This document describes the architecture for a healthcare contact center system 
 
 ## Architecture Diagram
 
-```
+```diagram
                                    ┌─────────────────┐
                                    │   SignalWire    │
                                    │    Platform     │
@@ -96,7 +96,7 @@ This document describes the architecture for a healthcare contact center system 
 
 ### Data Flow Security
 
-```
+```diagram
 Caller → Gateway (TLS) → Verification → [Verified State] → Specialist Agent
                                               ↓
                                          Audit Log (no PHI)

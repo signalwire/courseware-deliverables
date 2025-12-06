@@ -21,7 +21,7 @@ We will implement a **Two-Factor Verification** approach:
 
 ### Verification Flow
 
-```
+```diagram
 1. Check caller ID against registered phones
    ├── Match found → Proceed to Factor 2
    └── No match → Request account number, then Factor 2

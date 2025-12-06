@@ -13,7 +13,7 @@ This capstone implements an enterprise contact center with:
 
 ## Architecture
 
-```
+```diagram
 ┌────────────────────────────────────────────────────┐
 │                  SignalWire Platform               │
 └────────────────────────┬───────────────────────────┘
@@ -61,7 +61,7 @@ curl http://localhost:3000/health
 
 ## Project Structure
 
-```
+```diagram
 capstone/
 ├── README.md                 # This file
 ├── architecture/

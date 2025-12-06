@@ -118,17 +118,17 @@ This document provides a security review checklist for the secure banking agent 
 ```bash
 # Test verification start
 swaig-test secure_agent.py --exec start_verification \
-  --arg account_number="ACC123456"
+  --account_number "ACC123456"
 
 # Test correct PIN
 swaig-test secure_agent.py --exec verify_pin \
-  --arg pin="1234" \
+  --pin "1234" \
   --meta pending_account="ACC123456" \
   --meta pin_attempts="0"
 
 # Test incorrect PIN
 swaig-test secure_agent.py --exec verify_pin \
-  --arg pin="0000" \
+  --pin "0000" \
   --meta pending_account="ACC123456" \
   --meta pin_attempts="2"
 ```

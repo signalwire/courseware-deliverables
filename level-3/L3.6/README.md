@@ -134,7 +134,7 @@ python -m pytest tests/
 # Test individual agents
 swaig-test agents/gateway_agent.py --dump-swml
 swaig-test agents/orders_agent.py --list-tools
-swaig-test agents/support_agent.py --exec create_ticket --arg issue="Test"
+swaig-test agents/support_agent.py --exec create_ticket --issue "Test"
 ```
 
 ## Monitoring

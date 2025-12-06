@@ -85,14 +85,14 @@
 
 ```bash
 # Baseline measurements
-time swaig-test slow_agent.py --exec get_product --arg product_id="12345"
-time swaig-test slow_agent.py --exec check_inventory --arg sku="WIDGET-001"
-time swaig-test slow_agent.py --exec calculate_shipping --arg zip_code="90210" --arg weight="2.5"
+time swaig-test slow_agent.py --exec get_product --product_id "12345"
+time swaig-test slow_agent.py --exec check_inventory --sku "WIDGET-001"
+time swaig-test slow_agent.py --exec calculate_shipping --zip_code "90210" --weight "2.5"
 
 # Optimized measurements
-time swaig-test optimized_agent.py --exec get_product --arg product_id="12345"
-time swaig-test optimized_agent.py --exec check_inventory --arg sku="WIDGET-001"
-time swaig-test optimized_agent.py --exec calculate_shipping --arg zip_code="90210" --arg weight="2.5"
+time swaig-test optimized_agent.py --exec get_product --product_id "12345"
+time swaig-test optimized_agent.py --exec check_inventory --sku "WIDGET-001"
+time swaig-test optimized_agent.py --exec calculate_shipping --zip_code "90210" --weight "2.5"
 ```
 
 ---

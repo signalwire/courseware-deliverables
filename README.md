@@ -115,9 +115,9 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Agent instantiates without errors
-2. ✅ No SWAIG functions (basic hello world)
-3. ✅ Run `python level-1/L1.2/hello_agent.py` - server starts on port 3000
+- [x] Agent instantiates without errors
+- [x] No SWAIG functions (basic hello world)
+- [x] Run `python level-1/L1.2/hello_agent.py` - server starts on port 3000
 
 **What to Check:**
 
@@ -146,10 +146,10 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Agent instantiates without errors
-2. ✅ Check docstring documents `SWML_BASIC_AUTH_USER` and `SWML_BASIC_AUTH_PASSWORD`
-3. ✅ Prompt has Role and Guidelines sections
-4. ✅ Route is set to `/agent`
+- [x] Agent instantiates without errors
+- [x] Check docstring documents `SWML_BASIC_AUTH_USER` and `SWML_BASIC_AUTH_PASSWORD`
+- [x] Prompt has Role and Guidelines sections
+- [x] Route is set to `/agent`
 
 ---
 
@@ -177,10 +177,10 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Three SWAIG functions registered
-2. ✅ Functions have `fillers` for long operations
-3. ✅ Mock data exists (ORDERS, CUSTOMERS dicts)
-4. ✅ Functions return `SwaigFunctionResult`
+- [x] Three SWAIG functions registered
+- [x] Functions have `fillers` for long operations
+- [x] Mock data exists (ORDERS, CUSTOMERS dicts)
+- [x] Functions return `SwaigFunctionResult`
 
 **Function Test (Interactive):**
 
@@ -219,9 +219,9 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Functions use `.add_action()` for chaining
-2. ✅ Actions include: `set_meta_data`, `say`, `toggle_record`
-3. ✅ `post_process=True` used where appropriate
+- [x] Functions use `.add_action()` for chaining
+- [x] Actions include: `set_meta_data`, `say`, `toggle_record`
+- [x] `post_process=True` used where appropriate
 
 ---
 
@@ -256,11 +256,11 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Four DataMap functions registered
-2. ✅ Uses `DataMap` class with fluent API
-3. ✅ GET and POST webhooks configured
-4. ✅ `output()` and `fallback_output()` defined
-5. ✅ External API: jsonplaceholder.typicode.com
+- [x] Four DataMap functions registered
+- [x] Uses `DataMap` class with fluent API
+- [x] GET and POST webhooks configured
+- [x] `output()` and `fallback_output()` defined
+- [x] External API: jsonplaceholder.typicode.com
 
 ---
 
@@ -285,10 +285,10 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ `datetime` skill added with timezone config
-2. ✅ `math` skill added
-3. ✅ Skills auto-register their functions
-4. ✅ `MultiTimezoneAgent` class demonstrates multiple skill instances
+- [x] `datetime` skill added with timezone config
+- [x] `math` skill added
+- [x] Skills auto-register their functions
+- [x] `MultiTimezoneAgent` class demonstrates multiple skill instances
 
 ---
 
@@ -322,12 +322,12 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ `WeatherSkill` extends `SkillBase`
-2. ✅ Has `SKILL_NAME`, `SKILL_DESCRIPTION`, `SKILL_VERSION`
-3. ✅ Implements `setup()` returning bool
-4. ✅ Implements `register_tools()` with `define_tool()`
-5. ✅ Implements `get_parameter_schema()` classmethod
-6. ✅ Agent uses `register_skill()` then `add_skill()` by name
+- [x] `WeatherSkill` extends `SkillBase`
+- [x] Has `SKILL_NAME`, `SKILL_DESCRIPTION`, `SKILL_VERSION`
+- [x] Implements `setup()` returning bool
+- [x] Implements `register_tools()` with `define_tool()`
+- [x] Implements `get_parameter_schema()` classmethod
+- [x] Agent uses `register_skill()` then `add_skill()` by name
 
 ---
 
@@ -357,11 +357,11 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Three contexts defined: `greeting`, `ordering`, `checkout`
-2. ✅ Uses `define_contexts()` API
-3. ✅ Steps have `set_text()`, `set_step_criteria()`, `set_functions()`
-4. ✅ Functions use `context_switch` action
-5. ✅ State passed via `set_meta_data` action
+- [x] Three contexts defined: `greeting`, `ordering`, `checkout`
+- [x] Uses `define_contexts()` API
+- [x] Steps have `set_text()`, `set_step_criteria()`, `set_functions()`
+- [x] Functions use `context_switch` action
+- [x] State passed via `set_meta_data` action
 
 ---
 
@@ -386,9 +386,9 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Uses `update_global_data()` for shared state
-2. ✅ Functions access `raw_data.get("global_data", {})`
-3. ✅ State persists across function calls
+- [x] Uses `update_global_data()` for shared state
+- [x] Functions access `raw_data.get("global_data", {})`
+- [x] State persists across function calls
 
 ---
 
@@ -415,10 +415,10 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Agent configured with `record_call=True`
-2. ✅ Uses `toggle_record` action with `pause`/`resume`
-3. ✅ Recording paused for sensitive data (card numbers)
-4. ✅ PCI compliance pattern demonstrated
+- [x] Agent configured with `record_call=True`
+- [x] Uses `toggle_record` action with `pause`/`resume`
+- [x] Recording paused for sensitive data (card numbers)
+- [x] PCI compliance pattern demonstrated
 
 ---
 
@@ -445,10 +445,10 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Uses `transfer` action with `dest` parameter
-2. ✅ `post_process=True` for transfers
-3. ✅ Context passed via metadata before transfer
-4. ✅ Handles unavailable departments gracefully
+- [x] Uses `transfer` action with `dest` parameter
+- [x] `post_process=True` for transfers
+- [x] Context passed via metadata before transfer
+- [x] Handles unavailable departments gracefully
 
 ---
 
@@ -466,10 +466,10 @@ swaig-test level-2/L2.9/lab2_9_multi_agent.py --agent-class SupportAgent
 
 **Manual Verification:**
 
-1. ✅ Three agent classes defined
-2. ✅ Each has unique `route` parameter
-3. ✅ Uses `AgentServer` to register multiple agents
-4. ✅ Agents can transfer between each other
+- [x] Three agent classes defined
+- [x] Each has unique `route` parameter
+- [x] Uses `AgentServer` to register multiple agents
+- [x] Agents can transfer between each other
 
 ---
 
@@ -508,10 +508,10 @@ docker run -p 3000:3000 l2-10-agent
 
 **Manual Verification:**
 
-1. ✅ Dockerfile uses Python base image
-2. ✅ `docker-compose.yml` includes health checks
-3. ✅ Environment variables documented
-4. ✅ `/health` and `/ready` endpoints defined
+- [x] Dockerfile uses Python base image
+- [x] `docker-compose.yml` includes health checks
+- [x] Environment variables documented
+- [x] `/health` and `/ready` endpoints defined
 
 ---
 
@@ -540,9 +540,9 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Agent class suitable for Lambda/serverless
-2. ✅ `serverless.yml` defines function handler
-3. ✅ Stateless design pattern
+- [x] Agent class suitable for Lambda/serverless
+- [x] `serverless.yml` defines function handler
+- [x] Stateless design pattern
 
 ---
 
@@ -575,10 +575,10 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Clean separation of concerns (methods for each responsibility)
-2. ✅ Security logging without sensitive data
-3. ✅ Multi-factor verification flow
-4. ✅ ADR documents explain design decisions
+- [x] Clean separation of concerns (methods for each responsibility)
+- [x] Security logging without sensitive data
+- [x] Multi-factor verification flow
+- [x] ADR documents explain design decisions
 
 ---
 
@@ -611,11 +611,11 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ DataMap functions for external API calls
-2. ✅ Local troubleshooting functions
-3. ✅ Ticket creation with metadata
-4. ✅ Escalation to human agents
-5. ✅ Knowledge base documentation exists
+- [x] DataMap functions for external API calls
+- [x] Local troubleshooting functions
+- [x] Ticket creation with metadata
+- [x] Escalation to human agents
+- [x] Knowledge base documentation exists
 
 ---
 
@@ -636,10 +636,10 @@ swaig-test level-3/L3.3/optimized_agent.py
 
 **Manual Verification:**
 
-1. ✅ Both agents produce same functions
-2. ✅ Optimized version uses caching
-3. ✅ Optimized version uses async patterns
-4. ✅ Performance document explains improvements
+- [x] Both agents produce same functions
+- [x] Optimized version uses caching
+- [x] Optimized version uses async patterns
+- [x] Performance document explains improvements
 
 ---
 
@@ -666,12 +666,12 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ PIN verification with hash comparison
-2. ✅ Account lockout after failed attempts
-3. ✅ Recording pause for sensitive data
-4. ✅ Security event logging
-5. ✅ `secure=True` on sensitive functions
-6. ✅ Input validation patterns
+- [x] PIN verification with hash comparison
+- [x] Account lockout after failed attempts
+- [x] Recording pause for sensitive data
+- [x] Security event logging
+- [x] `secure=True` on sensitive functions
+- [x] Input validation patterns
 
 ---
 
@@ -702,11 +702,11 @@ Available SWAIG functions:
 
 **Manual Verification:**
 
-1. ✅ Structured JSON logging
-2. ✅ Prometheus metrics integration
-3. ✅ Function call timing
-4. ✅ Alert definitions in `alerts.yml`
-5. ✅ Dashboard configuration
+- [x] Structured JSON logging
+- [x] Prometheus metrics integration
+- [x] Function call timing
+- [x] Alert definitions in `alerts.yml`
+- [x] Dashboard configuration
 
 ---
 

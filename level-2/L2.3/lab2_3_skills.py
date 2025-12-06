@@ -50,7 +50,12 @@ class SkillsAgent(AgentBase):
 
 
 class MultiTimezoneAgent(AgentBase):
-    """Challenge extension: Agent with multiple timezone skills."""
+    """Challenge extension: Agent that handles multiple timezone queries.
+
+    Note: The datetime skill provides a single get_datetime function.
+    To handle multiple timezones, we configure a default timezone and
+    provide instructions for the AI to handle timezone conversion requests.
+    """
 
     def __init__(self):
         super().__init__(name="multi-timezone-agent")
@@ -60,43 +65,26 @@ class MultiTimezoneAgent(AgentBase):
             "You help users check time in different timezones."
         )
 
+        self.prompt_add_section(
+            "Timezone Information",
+            bullets=[
+                "Eastern Time (ET): America/New_York",
+                "Pacific Time (PT): America/Los_Angeles",
+                "London (GMT/BST): Europe/London",
+                "Tokyo (JST): Asia/Tokyo",
+                "When users ask for time in a specific timezone, use the datetime skill and mention the timezone"
+            ]
+        )
+
         self.add_language("English", "en-US", "rime.spore")
 
-        # Multiple datetime skills for different timezones
+        # Single datetime skill - the AI handles timezone context
         self.add_skill(
             "datetime",
             {
                 "timezone": "America/New_York",
                 "format": "12-hour"
-            },
-            tool_name="get_eastern_time"
-        )
-
-        self.add_skill(
-            "datetime",
-            {
-                "timezone": "America/Los_Angeles",
-                "format": "12-hour"
-            },
-            tool_name="get_pacific_time"
-        )
-
-        self.add_skill(
-            "datetime",
-            {
-                "timezone": "Europe/London",
-                "format": "24-hour"
-            },
-            tool_name="get_london_time"
-        )
-
-        self.add_skill(
-            "datetime",
-            {
-                "timezone": "Asia/Tokyo",
-                "format": "24-hour"
-            },
-            tool_name="get_tokyo_time"
+            }
         )
 
 

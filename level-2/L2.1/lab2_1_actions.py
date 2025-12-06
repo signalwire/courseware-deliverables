@@ -44,12 +44,11 @@ class AppointmentAgent(AgentBase):
                 "required": ["date", "time", "phone"]
             }
         )
-        def confirm_appointment(
-            date: str,
-            time: str,
-            phone: str
-        ) -> SwaigFunctionResult:
+        def confirm_appointment(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Confirm appointment with multiple chained actions."""
+            date = args.get("date", "")
+            time = args.get("time", "")
+            phone = args.get("phone", "")
             return (
                 SwaigFunctionResult(
                     f"Your appointment is confirmed for {date} at {time}. "
@@ -78,11 +77,10 @@ class AppointmentAgent(AgentBase):
                 "required": ["phone", "reason"]
             }
         )
-        def schedule_callback(
-            phone: str,
-            reason: str
-        ) -> SwaigFunctionResult:
+        def schedule_callback(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Schedule callback using post-process action."""
+            phone = args.get("phone", "")
+            reason = args.get("reason", "")
             return (
                 SwaigFunctionResult(
                     "I've scheduled a callback for you. "
@@ -106,8 +104,9 @@ class AppointmentAgent(AgentBase):
                 "required": ["reason"]
             }
         )
-        def escalate_call(reason: str) -> SwaigFunctionResult:
+        def escalate_call(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Escalate to supervisor with post-process transfer."""
+            reason = args.get("reason", "")
             return (
                 SwaigFunctionResult(
                     "I understand this needs supervisor attention. "
@@ -129,11 +128,10 @@ class AppointmentAgent(AgentBase):
                 "required": ["appointment_id", "phone"]
             }
         )
-        def cancel_appointment(
-            appointment_id: str,
-            phone: str
-        ) -> SwaigFunctionResult:
+        def cancel_appointment(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             """Cancel appointment with SMS confirmation."""
+            appointment_id = args.get("appointment_id", "")
+            phone = args.get("phone", "")
             return (
                 SwaigFunctionResult(
                     f"Appointment {appointment_id} has been cancelled. "

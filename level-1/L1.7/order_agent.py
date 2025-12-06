@@ -54,11 +54,21 @@ CUSTOMERS = {
 
 @agent.tool(
     description="Look up an order by order number",
-    fillers=["Looking that up now...", "One moment please..."]
+    fillers=["Looking that up now...", "One moment please..."],
+    parameters={
+        "type": "object",
+        "properties": {
+            "order_number": {
+                "type": "string",
+                "description": "The order number to look up"
+            }
+        },
+        "required": ["order_number"]
+    }
 )
-def get_order_status(order_number: str) -> SwaigFunctionResult:
+def get_order_status(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
     """Look up order status by order number."""
-    order_number = order_number.strip()
+    order_number = args.get("order_number", "").strip()
 
     if order_number in ORDERS:
         order = ORDERS[order_number]
@@ -73,11 +83,21 @@ def get_order_status(order_number: str) -> SwaigFunctionResult:
 
 @agent.tool(
     description="Find orders for a customer by email",
-    fillers=["Searching for your orders..."]
+    fillers=["Searching for your orders..."],
+    parameters={
+        "type": "object",
+        "properties": {
+            "email": {
+                "type": "string",
+                "description": "The customer's email address"
+            }
+        },
+        "required": ["email"]
+    }
 )
-def find_orders_by_email(email: str) -> SwaigFunctionResult:
+def find_orders_by_email(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
     """Find orders by customer email address."""
-    email = email.lower().strip()
+    email = args.get("email", "").lower().strip()
 
     if email in CUSTOMERS:
         orders = CUSTOMERS[email]
@@ -87,10 +107,22 @@ def find_orders_by_email(email: str) -> SwaigFunctionResult:
     return SwaigFunctionResult(f"No orders found for {email}.")
 
 
-@agent.tool(description="Cancel an order if it hasn't shipped yet")
-def cancel_order(order_number: str) -> SwaigFunctionResult:
+@agent.tool(
+    description="Cancel an order if it hasn't shipped yet",
+    parameters={
+        "type": "object",
+        "properties": {
+            "order_number": {
+                "type": "string",
+                "description": "The order number to cancel"
+            }
+        },
+        "required": ["order_number"]
+    }
+)
+def cancel_order(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
     """Cancel an order if status is still processing."""
-    order_number = order_number.strip()
+    order_number = args.get("order_number", "").strip()
 
     if order_number not in ORDERS:
         return SwaigFunctionResult(f"Order {order_number} not found.")

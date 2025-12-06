@@ -82,7 +82,7 @@ class PizzaAgent(AgentBase):
         """Define SWAIG functions for all contexts."""
 
         @self.tool(description="Get the pizza menu")
-        def get_menu() -> SwaigFunctionResult:
+        def get_menu(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             menu_items = [f"{name.title()}: ${price}" for name, price in self.MENU.items()]
             sizes = [f"{size.title()}: +${upcharge}" for size, upcharge in self.SIZES.items() if upcharge > 0]
             return SwaigFunctionResult(
@@ -91,10 +91,10 @@ class PizzaAgent(AgentBase):
             )
 
         @self.tool(description="Start a new pizza order")
-        def start_order() -> SwaigFunctionResult:
+        def start_order(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return (
                 SwaigFunctionResult("Great! What pizza would you like?")
-                .add_action("context_switch", {"context": "ordering"})
+                .swml_change_context("ordering")
                 .update_global_data({"order_started": True, "items": []})
             )
 
@@ -117,7 +117,10 @@ class PizzaAgent(AgentBase):
                 "required": ["pizza_type", "size"]
             }
         )
-        def add_pizza(pizza_type: str, size: str, raw_data: dict) -> SwaigFunctionResult:
+        def add_pizza(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            pizza_type = args.get("pizza_type", "")
+            size = args.get("size", "medium")
+            raw_data = raw_data or {}
             meta = raw_data.get("meta_data", {})
             items = meta.get("items", [])
 
@@ -140,7 +143,8 @@ class PizzaAgent(AgentBase):
             )
 
         @self.tool(description="Remove the last item from the order")
-        def remove_last_item(raw_data: dict) -> SwaigFunctionResult:
+        def remove_last_item(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
             meta = raw_data.get("meta_data", {})
             items = meta.get("items", [])
 
@@ -157,7 +161,8 @@ class PizzaAgent(AgentBase):
             )
 
         @self.tool(description="Finish ordering and proceed to checkout")
-        def finish_order(raw_data: dict) -> SwaigFunctionResult:
+        def finish_order(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
             meta = raw_data.get("meta_data", {})
             items = meta.get("items", [])
 
@@ -176,12 +181,13 @@ class PizzaAgent(AgentBase):
                     f"Your order: {order_summary}. "
                     f"Total: ${total:.2f}. Ready to checkout?"
                 )
-                .add_action("context_switch", {"context": "checkout"})
+                .swml_change_context("checkout")
                 .update_global_data({"total": total})
             )
 
         @self.tool(description="Confirm and place the order")
-        def confirm_order(raw_data: dict) -> SwaigFunctionResult:
+        def confirm_order(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            raw_data = raw_data or {}
             meta = raw_data.get("meta_data", {})
             total = meta.get("total", 0)
             items = meta.get("items", [])
@@ -199,18 +205,18 @@ class PizzaAgent(AgentBase):
             )
 
         @self.tool(description="Cancel the order")
-        def cancel_order() -> SwaigFunctionResult:
+        def cancel_order(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return (
                 SwaigFunctionResult("Order cancelled. Come back anytime!")
                 .update_global_data({"items": [], "total": 0})
-                .add_action("context_switch", {"context": "greeting"})
+                .swml_change_context("greeting")
             )
 
         @self.tool(description="Go back to add more items")
-        def add_more() -> SwaigFunctionResult:
+        def add_more(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return (
                 SwaigFunctionResult("Sure! What else would you like?")
-                .add_action("context_switch", {"context": "ordering"})
+                .swml_change_context("ordering")
             )
 
 

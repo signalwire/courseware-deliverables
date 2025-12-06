@@ -38,21 +38,21 @@ class GeneralAgent(AgentBase):
 
     def _setup_functions(self):
         @self.tool(description="Get company information")
-        def get_company_info() -> SwaigFunctionResult:
+        def get_company_info(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return SwaigFunctionResult(
                 "Welcome to TechCorp! We offer cloud software solutions. "
                 "For sales, pricing, or support, I can connect you to a specialist."
             )
 
         @self.tool(description="Route to sales specialist")
-        def route_to_sales() -> SwaigFunctionResult:
+        def route_to_sales(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return (
                 SwaigFunctionResult("Connecting you to our sales team.", post_process=True)
                 .swml_transfer("/sales", "Goodbye!", final=True)
             )
 
         @self.tool(description="Route to support specialist")
-        def route_to_support() -> SwaigFunctionResult:
+        def route_to_support(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return (
                 SwaigFunctionResult("Connecting you to technical support.", post_process=True)
                 .swml_transfer("/support", "Goodbye!", final=True)
@@ -93,7 +93,7 @@ class SalesAgent(AgentBase):
 
     def _setup_functions(self):
         @self.tool(description="Get all pricing plans")
-        def get_pricing() -> SwaigFunctionResult:
+        def get_pricing(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             plans = [
                 f"{name.title()}: ${info['price']}/month for {info['users']} users"
                 for name, info in self.PRICING.items()
@@ -113,7 +113,8 @@ class SalesAgent(AgentBase):
                 "required": ["plan"]
             }
         )
-        def get_plan_details(plan: str) -> SwaigFunctionResult:
+        def get_plan_details(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            plan = args.get("plan", "")
             info = self.PRICING.get(plan.lower())
             if not info:
                 return SwaigFunctionResult("Plan not found.")
@@ -133,7 +134,9 @@ class SalesAgent(AgentBase):
                 "required": ["email"]
             }
         )
-        def start_trial(email: str, plan: str = "professional") -> SwaigFunctionResult:
+        def start_trial(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
+            email = args.get("email", "")
+            plan = args.get("plan", "professional")
             return (
                 SwaigFunctionResult(
                     f"Great! I've started a 14-day trial of {plan} for {email}. "
@@ -176,7 +179,7 @@ class SupportAgent(AgentBase):
 
     def _setup_functions(self):
         @self.tool(description="Get troubleshooting steps for login issues")
-        def login_help() -> SwaigFunctionResult:
+        def login_help(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return SwaigFunctionResult(
                 "For login issues: 1) Check your email is correct, "
                 "2) Try password reset, 3) Clear browser cookies, "
@@ -184,7 +187,7 @@ class SupportAgent(AgentBase):
             )
 
         @self.tool(description="Get performance troubleshooting steps")
-        def performance_help() -> SwaigFunctionResult:
+        def performance_help(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return SwaigFunctionResult(
                 "For performance issues: 1) Clear browser cache, "
                 "2) Close other tabs, 3) Check internet connection, "
@@ -205,11 +208,10 @@ class SupportAgent(AgentBase):
                 "required": ["issue"]
             }
         )
-        def create_ticket(
-            issue: str,
-            priority: str = "medium"
-        ) -> SwaigFunctionResult:
+        def create_ticket(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             from datetime import datetime
+            issue = args.get("issue", "")
+            priority = args.get("priority", "medium")
             ticket_id = f"SUP-{datetime.now().strftime('%Y%m%d%H%M%S')}"
             return (
                 SwaigFunctionResult(
@@ -224,7 +226,7 @@ class SupportAgent(AgentBase):
             )
 
         @self.tool(description="Check system status")
-        def system_status() -> SwaigFunctionResult:
+        def system_status(args: dict, raw_data: dict = None) -> SwaigFunctionResult:
             return SwaigFunctionResult(
                 "All systems operational. API: 99.9% uptime. "
                 "No known issues. Last checked 5 minutes ago."

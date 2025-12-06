@@ -167,7 +167,7 @@ class GatewayAgent(AgentBase):
             record_transfer("gateway", "orders")
             return (
                 SwaigFunctionResult("Connecting to orders.", post_process=True)
-                .connect("/orders", final=True)
+                .swml_transfer("/orders", "Goodbye!", final=True)
             )
 
         @self.tool(description="Route to support department")
@@ -179,7 +179,7 @@ class GatewayAgent(AgentBase):
             record_transfer("gateway", "support")
             return (
                 SwaigFunctionResult("Connecting to support.", post_process=True)
-                .connect("/support", final=True)
+                .swml_transfer("/support", "Goodbye!", final=True)
             )
 
 

@@ -336,7 +336,7 @@ class ObservableAgent(AgentBase):
 
             return (
                 SwaigFunctionResult(f"Transferring to {department}.", post_process=True)
-                .connect(f"/agents/{department}", final=True)
+                .swml_transfer(f"/agents/{department}", "Goodbye!", final=True)
             )
 
         @self.tool(description="Get system status")

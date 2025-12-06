@@ -259,7 +259,7 @@ class SupportAgent(AgentBase):
                     "escalated": True,
                     "escalation_time": datetime.now().isoformat()
                 })
-                .connect("/human-support", final=True)
+                .swml_transfer("/human-support", "Goodbye!", final=True)
             )
 
 

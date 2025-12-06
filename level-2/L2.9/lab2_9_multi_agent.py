@@ -47,15 +47,15 @@ class GeneralAgent(AgentBase):
         @self.tool(description="Route to sales specialist")
         def route_to_sales() -> SwaigFunctionResult:
             return (
-                SwaigFunctionResult("Connecting you to our sales team.")
-                .connect("/sales", final=True)
+                SwaigFunctionResult("Connecting you to our sales team.", post_process=True)
+                .swml_transfer("/sales", "Goodbye!", final=True)
             )
 
         @self.tool(description="Route to support specialist")
         def route_to_support() -> SwaigFunctionResult:
             return (
-                SwaigFunctionResult("Connecting you to technical support.")
-                .connect("/support", final=True)
+                SwaigFunctionResult("Connecting you to technical support.", post_process=True)
+                .swml_transfer("/support", "Goodbye!", final=True)
             )
 
 

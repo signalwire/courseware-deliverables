@@ -199,7 +199,7 @@ class SupportAgent(AgentBase):
                     "escalated": True,
                     "escalation_time": datetime.now().isoformat()
                 })
-                .connect("/specialist", final=True)
+                .swml_transfer("/specialist", "Goodbye!", final=True)
             )
 
         @self.tool(description="Get system status")

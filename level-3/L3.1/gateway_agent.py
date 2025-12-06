@@ -289,7 +289,7 @@ class HealthcareGatewayAgent(AgentBase):
 
             return (
                 SwaigFunctionResult("Connecting you to scheduling.", post_process=True)
-                .connect("/appointments", final=True)
+                .swml_transfer("/appointments", "Goodbye!", final=True)
             )
 
         @self.tool(description="Route to billing department")
@@ -303,7 +303,7 @@ class HealthcareGatewayAgent(AgentBase):
 
             return (
                 SwaigFunctionResult("Connecting you to billing.", post_process=True)
-                .connect("/billing", final=True)
+                .swml_transfer("/billing", "Goodbye!", final=True)
             )
 
         @self.tool(description="Route to medical team")
@@ -317,7 +317,7 @@ class HealthcareGatewayAgent(AgentBase):
 
             return (
                 SwaigFunctionResult("Connecting you to our medical team.", post_process=True)
-                .connect("/medical", final=True)
+                .swml_transfer("/medical", "Goodbye!", final=True)
             )
 
 
